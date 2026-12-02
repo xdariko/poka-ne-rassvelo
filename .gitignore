@@ -1,0 +1,35 @@
+# Dependencies, web builds, and test output
+node_modules/
+/dist/
+/dist-ssr/
+/coverage/
+*.tsbuildinfo
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Local environment and signing files
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+
+# Capacitor Android generated files and machine settings
+/android/.gradle/
+/android/.kotlin/
+/android/**/build/
+/android/local.properties
+/android/app/src/main/assets/public/
+/android/app/src/main/assets/capacitor.config.json
+/android/app/src/main/assets/capacitor.plugins.json
+/android/capacitor-cordova-android-plugins/
+
+# IDE and OS files
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local project documentation
+/docs/

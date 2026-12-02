@@ -1,0 +1,68 @@
+.reader {
+  --frame-color: #222221;
+  display: grid;
+  grid-template-rows: auto minmax(9rem, 1fr) auto;
+  width: min(100%, 74rem);
+  margin-inline: auto;
+  gap: .75rem;
+  min-width: 0;
+}
+.novel[data-tone='hall'] .reader {
+  --frame-color: #191918;
+}
+.novel[data-tone='morning'] .reader {
+  --frame-color: #a7a7a2;
+}
+.reader__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-muted);
+}
+.reader__header .button {
+  border: 0;
+  background: transparent;
+}
+.reader__header .button:enabled:hover {
+  color: var(--color-accent);
+}
+.reader__frame {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  background: var(--frame-color);
+}
+.reader__dialogue {
+  width: min(100%, 55rem);
+  margin-inline: auto;
+  padding: clamp(.85rem, 2.4vw, 1.65rem) 0 .4rem;
+  border-bottom: 1px solid var(--color-border);
+  display: grid;
+  gap: .65rem;
+}
+.reader__speaker {
+  margin: 0;
+  color: var(--color-accent);
+}
+.reader__line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 28vh;
+  overflow-y: auto;
+  font: clamp(1.13rem, 2.3vw, 1.55rem)/1.45 var(--font-story);
+}
+.reader__choices {
+  display: grid;
+  gap: .4rem;
+}
+.reader__choice {
+  background: transparent;
+  border: 0;
+  border-left: 2px solid var(--color-border);
+}
+.reader__choice:enabled:hover {
+  background: var(--color-surface);
+}
+.reader__next {
+  justify-self: end;
+}

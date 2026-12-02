@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Пока не рассвело</string>
+    <string name="title_activity_main">Пока не рассвело</string>
+    <string name="package_name">ru.pokanerassvelo.novel</string>
+    <string name="custom_url_scheme">ru.pokanerassvelo.novel</string>
+</resources>

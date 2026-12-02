@@ -1,0 +1,90 @@
+.novel {
+  --frame: clamp(1rem, 5vw, 4rem);
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: max(1rem, env(safe-area-inset-top)) max(var(--frame), env(safe-area-inset-right))
+  max(1rem, env(safe-area-inset-bottom)) max(var(--frame), env(safe-area-inset-left));
+  display: grid;
+  background: var(--color-bg);
+}
+.novel__opening {
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 74rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 16rem);
+  align-items: end;
+  gap: clamp(2rem, 8vw, 8rem);
+  border-block: 1px solid var(--color-border);
+  padding-block: clamp(2.5rem, 9vh, 7rem);
+}
+.novel__title {
+  margin: 0;
+  font: 400 clamp(3.2rem, 10.4vw, 9.5rem)/.87 var(--font-story);
+  letter-spacing: -.075em;
+}
+.novel__menu {
+  display: grid;
+}
+.novel__menu .button {
+  background: transparent;
+  color: var(--color-text);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  padding-inline: .5rem;
+}
+.novel__menu .button--primary {
+  border-bottom-color: var(--color-accent);
+}
+.novel__menu .button:enabled:hover {
+  background: var(--color-surface);
+  color: var(--color-accent);
+}
+@media (max-width: 42rem) {
+  .novel__opening {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 8vh, 4rem);
+  }
+  .novel__title {
+    font-size: clamp(3rem, 15vw, 6rem);
+  }
+}
+.novel__center {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.5rem;
+}
+.novel__date {
+  margin: 0;
+  font: 400 clamp(2.5rem, 8vw, 5rem)/1.1 var(--font-story);
+}
+.novel__notice {
+  width: min(100%, 30rem);
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+}
+.novel__notice h2 {
+  margin: 0;
+}
+.novel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.screen-fade-enter-active, .screen-fade-leave-active {
+  transition: opacity 160ms ease;
+}
+.screen-fade-enter-from, .screen-fade-leave-to {
+  opacity: 0;
+}
+.novel--no-effects .screen-fade-enter-active, .novel--no-effects .screen-fade-leave-active {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen-fade-enter-active, .screen-fade-leave-active {
+  transition: none;
+}
+}
