@@ -45,25 +45,32 @@
   font-variant-numeric: tabular-nums;
 }
 .reader__pause {
-  gap: .45rem;
+  justify-content: center;
   color: var(--color-text);
   white-space: nowrap;
 }
-.reader__pause::before {
+.reader__pause .button__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  transform-origin: center;
+}
+.reader__pause .button__label::before {
   content: '';
   flex: 0 0 .5rem;
   height: .65rem;
   border-inline: 1px solid currentColor;
 }
 .reader__dialogue {
-  --dialogue-gutter: (100% - 52rem) / 2;
+  --dialogue-gutter: (100% - 60rem) / 2;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: .5rem clamp(1rem, 4vw, 3rem);
   padding-inline: max(var(--screen-left), var(--dialogue-gutter)) max(var(--screen-right), var(--dialogue-gutter));
-  padding-block-end: max(var(--screen-bottom), 1.5rem);
+  padding-block-end: max(var(--screen-bottom), clamp(2rem, 5vh, 3rem));
 }
 .reader__dialogue::before {
   inset: -4rem 0 0;
@@ -73,13 +80,13 @@
   margin: 0;
   grid-column: 1 / -1;
   color: var(--color-muted);
-  font-size: .875rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 .reader__line {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  max-width: 68ch;
+  max-width: 76ch;
   max-height: 28vh;
   max-height: 28dvh;
   overflow-y: auto;
@@ -98,10 +105,29 @@
 }
 .reader__choice {
   gap: 2rem;
+  color: var(--color-muted);
+}
+.reader__choice--selected {
   color: var(--color-text);
 }
 .reader__choice .button__label {
   overflow-wrap: anywhere;
+}
+.reader__choice--selected .button__label {
+  scale: 1.06;
+}
+@media (hover: hover) {
+  .reader__choice:enabled:hover:not(:active) .button__label {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reader__choice--selected:not(:active) .button__label {
+    animation: button-hint 3.5s ease-in-out infinite;
+  }
+}
+.novel--no-effects .reader__choice--selected:not(:active) .button__label {
+  animation: none;
 }
 .reader__next {
   justify-self: end;

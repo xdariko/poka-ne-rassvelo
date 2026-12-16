@@ -20,8 +20,6 @@
   height: 1.15em;
   font: 400 clamp(3.5rem, 15vw, 7rem)/1.15 var(--font-display);
   font-variant-numeric: tabular-nums;
-  background: var(--color-surface);
-  border-block: 1px solid var(--color-rule);
   text-align: center;
 }
 .calendar__value {

@@ -31,14 +31,11 @@
         </div>
       </section>
 
-      <section v-else-if="screen === 'date'" key="date" class="novel__center">
+      <section v-else-if="screen === 'date'" key="date" class="novel__center novel__date-card">
         <h2 class="novel__date">31 декабря</h2>
-        <button class="button button--primary button--forward" aria-keyshortcuts="Space" @click="showScene('opening')">
-          <span class="button__label">Далее</span>
-        </button>
       </section>
 
-      <SceneReader v-else-if="screen === 'scene'" key="scene" ref="reader" class="novel__scene" :scene="current"
+      <SceneReader v-else-if="screen === 'scene'" key="scene" ref="reader" class="novel__scene" :class="{ 'novel__scene--opening': openingScene }" :scene="current"
         @pause="overlay = 'pause'" @advance="advance" @choose="showScene" />
 
       <CalendarTransition v-else-if="screen === 'calendar'" key="calendar" class="novel__calendar"
@@ -59,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, shallowRef, useTemplateRef } from 'vue'
+import { computed, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
 import CalendarTransition from './components/CalendarTransition.vue'
 import GameOverlay from './components/GameOverlay.vue'
 import SceneReader from './components/SceneReader.vue'
@@ -73,6 +70,13 @@ const settings = shallowRef<Settings>({ sound: true, effects: true, censorship: 
 const current = computed(() => scenes[position.value])
 const reader = useTemplateRef('reader')
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+const openingScene = shallowRef(false)
+
+watch(screen, (value, _previous, onCleanup) => {
+  if (value !== 'date') return
+  const timer = window.setTimeout(() => showScene('opening'), 2200)
+  onCleanup(() => window.clearTimeout(timer))
+})
 
 onMounted(() => window.addEventListener('keydown', handleKeydown))
 onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
@@ -82,6 +86,12 @@ function handleKeydown(event: KeyboardEvent) {
 
   if (screen.value === 'scene' && current.value.choices) {
     const key = event.key.toLowerCase()
+    const target = event.target
+    if ((key === 'enter' || key === ' ') && !(target instanceof HTMLElement && (target.isContentEditable || target.closest('button, input, select, textarea')))) {
+      event.preventDefault()
+      if (!event.repeat) reader.value?.chooseSelected()
+      return
+    }
     const down = key === 'arrowdown' || key === 's' || event.code === 'KeyS'
     const up = key === 'arrowup' || key === 'w' || event.code === 'KeyW'
     if (!down && !up) return
@@ -91,7 +101,7 @@ function handleKeydown(event: KeyboardEvent) {
     return
   }
 
-  if (event.key !== ' ' || (screen.value !== 'scene' && screen.value !== 'date')) return
+  if (event.key !== ' ' || screen.value !== 'scene') return
 
   // Keep the native Space action when a control or editable field has focus.
   const target = event.target
@@ -100,11 +110,11 @@ function handleKeydown(event: KeyboardEvent) {
   event.preventDefault()
   if (event.repeat) return
 
-  if (screen.value === 'date') showScene('opening')
-  else advance()
+  advance()
 }
 
 function showScene(next: SceneId) {
+  openingScene.value = screen.value === 'date'
   position.value = next
   checkpoint.value = next
   screen.value = 'scene'
@@ -139,6 +149,7 @@ function toggleSetting(setting: keyof Settings) {
 
 function goToMenu() {
   overlay.value = null
+  openingScene.value = false
   screen.value = 'menu'
 }
 </script>

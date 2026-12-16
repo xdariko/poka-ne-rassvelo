@@ -65,6 +65,14 @@ button {
   .button__label {
     transition: transform 140ms ease-out;
   }
+  .button--forward:enabled:not(:hover):not(:focus-visible):not(:active) .button__label {
+    animation: button-hint 3.5s ease-in-out infinite;
+  }
+  @keyframes button-hint {
+    0%, 88%, 100% { transform: translateX(0); }
+    91%, 97% { transform: translateX(2px); }
+    94% { transform: translateX(-1px); }
+  }
 }
 @media (hover: hover) {
   .button:enabled:hover {
@@ -90,15 +98,6 @@ button {
 }
 .button--row {
   border-block-end-color: var(--color-rule);
-}
-.button--forward::after {
-  content: '';
-  flex: 0 0 .45rem;
-  height: .45rem;
-  margin-inline-end: .2rem;
-  border-block-start: 1px solid;
-  border-inline-end: 1px solid;
-  transform: rotate(45deg);
 }
 :focus-visible {
   outline: 2px solid var(--color-focus);

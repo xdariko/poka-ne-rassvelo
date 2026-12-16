@@ -9,7 +9,7 @@
   display: grid;
   grid-template-columns: var(--screen-left) [content-start] minmax(0, 1fr) [content-end] var(--screen-right);
   grid-template-rows: var(--screen-top) [content-start] minmax(0, 1fr) [content-end] var(--screen-bottom);
-  background: var(--color-bg);
+  background: #000;
 }
 .novel__center, .novel__calendar {
   grid-area: content;
@@ -81,6 +81,13 @@
 .screen-fade-enter-active, .screen-fade-leave-active {
   transition: opacity 160ms ease;
 }
+.novel__date-card.screen-fade-enter-active,
+.novel__date-card.screen-fade-leave-active {
+  transition-duration: 600ms;
+}
+.novel__scene--opening.screen-fade-enter-active {
+  transition-duration: 900ms;
+}
 .screen-fade-enter-from, .screen-fade-leave-to {
   opacity: 0;
 }
@@ -90,8 +97,11 @@
 .novel--no-effects .button__label {
   transition: none;
 }
+.novel--no-effects .button--forward:enabled:not(:hover):not(:focus-visible):not(:active) .button__label {
+  animation: none;
+}
 @media (prefers-reduced-motion: reduce) {
-  .screen-fade-enter-active, .screen-fade-leave-active {
+  .novel .screen-fade-enter-active, .novel .screen-fade-leave-active {
   transition: none;
 }
 }
