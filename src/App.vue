@@ -1,40 +1,54 @@
 <template>
-  <main class="novel" :data-tone="tone" :class="{ 'novel--no-effects': !settings.effects }">
+  <main class="novel" :class="{ 'novel--no-effects': !settings.effects }">
     <Transition name="screen-fade" mode="out-in">
       <section v-if="screen === 'menu'" key="menu" class="novel__opening" aria-labelledby="title">
-        <h1 id="title" class="novel__title">Пока не<br />рассвело</h1>
-        <nav class="novel__menu" aria-label="Главное меню">
-          <button class="button button--primary" @click="start">Новая игра</button>
-          <button class="button" :disabled="!checkpoint" @click="resume">Продолжить</button>
-          <button class="button" @click="overlay = 'settings'">Настройки</button>
-        </nav>
+        <div class="novel__opening-content">
+          <h1 id="title" class="novel__title">Пока не<br />рассвело</h1>
+          <nav class="novel__menu" aria-label="Главное меню">
+            <button class="button button--row button--primary button--forward" @click="start">
+              <span class="button__label">Новая игра</span>
+            </button>
+            <button class="button button--row" :disabled="!checkpoint" @click="resume">
+              <span class="button__label">Продолжить</span>
+            </button>
+            <button class="button button--row" @click="overlay = 'settings'">
+              <span class="button__label">Настройки</span>
+            </button>
+          </nav>
+        </div>
       </section>
 
       <section v-else-if="screen === 'warning'" key="warning" class="novel__center">
         <div class="novel__notice">
-          <h2>Перед началом</h2>
-          <p>В новелле затрагиваются темы депрессии, утраты и насилия.</p>
+          <h2 class="novel__date">Перед началом</h2>
+          <p class="novel__notice-text">В новелле затрагиваются темы депрессии, утраты и насилия.</p>
           <div class="novel__actions">
-            <button class="button" @click="goToMenu">Назад</button>
-            <button class="button button--primary" @click="screen = 'date'">Начать</button>
+            <button class="button" @click="goToMenu"><span class="button__label">Назад</span></button>
+            <button class="button button--primary button--forward" @click="screen = 'date'">
+              <span class="button__label">Начать</span>
+            </button>
           </div>
         </div>
       </section>
 
       <section v-else-if="screen === 'date'" key="date" class="novel__center">
         <h2 class="novel__date">31 декабря</h2>
-        <button class="button" @click="showScene('opening')">Далее</button>
+        <button class="button button--primary button--forward" aria-keyshortcuts="Space" @click="showScene('opening')">
+          <span class="button__label">Далее</span>
+        </button>
       </section>
 
-      <SceneReader v-else-if="screen === 'scene'" key="scene" v-bind="current"
+      <SceneReader v-else-if="screen === 'scene'" key="scene" ref="reader" class="novel__scene" :scene="current"
         @pause="overlay = 'pause'" @advance="advance" @choose="showScene" />
 
-      <CalendarTransition v-else-if="screen === 'calendar'" key="calendar"
+      <CalendarTransition v-else-if="screen === 'calendar'" key="calendar" class="novel__calendar"
         :animate="settings.effects && !reducedMotion.matches" @complete="showScene('january')" />
 
       <section v-else key="ending" class="novel__center">
         <h2 class="novel__date">Конец демо</h2>
-        <button class="button" @click="goToMenu">В главное меню</button>
+        <button class="button button--primary button--forward" @click="goToMenu">
+          <span class="button__label">В главное меню</span>
+        </button>
       </section>
     </Transition>
 
@@ -45,7 +59,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, shallowRef } from 'vue'
+import { computed, onMounted, onUnmounted, shallowRef, useTemplateRef } from 'vue'
 import CalendarTransition from './components/CalendarTransition.vue'
 import GameOverlay from './components/GameOverlay.vue'
 import SceneReader from './components/SceneReader.vue'
@@ -57,8 +71,38 @@ const position = shallowRef<SceneId>('opening')
 const checkpoint = shallowRef<SceneId | null>(null)
 const settings = shallowRef<Settings>({ sound: true, effects: true, censorship: true })
 const current = computed(() => scenes[position.value])
-const tone = computed(() => screen.value === 'scene' ? current.value.tone : 'night')
+const reader = useTemplateRef('reader')
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+onMounted(() => window.addEventListener('keydown', handleKeydown))
+onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
+
+function handleKeydown(event: KeyboardEvent) {
+  if (overlay.value || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
+
+  if (screen.value === 'scene' && current.value.choices) {
+    const key = event.key.toLowerCase()
+    const down = key === 'arrowdown' || key === 's' || event.code === 'KeyS'
+    const up = key === 'arrowup' || key === 'w' || event.code === 'KeyW'
+    if (!down && !up) return
+
+    event.preventDefault()
+    reader.value?.focusChoice(down ? 1 : -1)
+    return
+  }
+
+  if (event.key !== ' ' || (screen.value !== 'scene' && screen.value !== 'date')) return
+
+  // Keep the native Space action when a control or editable field has focus.
+  const target = event.target
+  if (target instanceof HTMLElement && (target.isContentEditable || target.closest('button, input, select, textarea'))) return
+
+  event.preventDefault()
+  if (event.repeat) return
+
+  if (screen.value === 'date') showScene('opening')
+  else advance()
+}
 
 function showScene(next: SceneId) {
   position.value = next

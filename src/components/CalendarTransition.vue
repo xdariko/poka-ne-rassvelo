@@ -15,7 +15,9 @@
         </Transition>
       </div>
     </div>
-    <button class="button button--quiet" @click="finish">Пропустить</button>
+    <button class="button button--forward" @click="finish">
+      <span class="button__label">Пропустить</span>
+    </button>
   </section>
 </template>
 

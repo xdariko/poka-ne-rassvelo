@@ -1,13 +1,30 @@
+@font-face {
+  font-family: 'Golos Text';
+  src: url('../assets/fonts/golos-text.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Oswald;
+  src: url('../assets/fonts/oswald.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
-  --color-bg: #121212;
-  --color-text: #eeede8;
-  --color-accent: #d7a672;
-  --color-border: #62615d;
-  --color-surface: #1b1b1a;
-  --color-muted: #b6b5ae;
-  --font-story: Georgia, 'Times New Roman', serif;
-  --font-sans: system-ui, sans-serif;
+  --color-bg: #0c0e0f;
+  --color-surface: #17191a;
+  --color-text: #efede6;
+  --color-muted: #c3c4bf;
+  --color-disabled: #999c98;
+  --color-focus: #eed5ac;
+  --color-rule: rgb(239 237 230 / 27%);
+  --font-display: Oswald, 'Arial Narrow', sans-serif;
+  --font-sans: 'Golos Text', system-ui, sans-serif;
+  --control-height: 3rem;
   font: 1rem/1.5 var(--font-sans);
   color: var(--color-text);
   background: var(--color-bg);
@@ -26,37 +43,70 @@ button {
   touch-action: manipulation;
 }
 .button {
-  min-height: 2.75rem;
-  padding: .6rem 1rem;
-  text-align: left;
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  color: var(--color-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: var(--control-height);
+  padding: .55rem .75rem;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-muted);
+  font-size: .9375rem;
+  line-height: 1.4;
+  text-align: start;
   cursor: pointer;
 }
-.button:enabled:hover {
-  border-color: var(--color-accent);
+.button__label {
+  min-width: 0;
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .button__label {
+    transition: transform 140ms ease-out;
+  }
+}
+@media (hover: hover) {
+  .button:enabled:hover {
+    color: var(--color-text);
+  }
+  .button:enabled:hover .button__label {
+    transform: scale(1.06);
+  }
 }
 .button:enabled:active {
-  background: #30302e;
   color: var(--color-text);
 }
+.button:enabled:active .button__label {
+  transform: scale(.98);
+}
 .button:disabled {
-  opacity: .5;
+  color: var(--color-disabled);
   cursor: default;
 }
 .button--primary {
-  color: #161514;
-  background: var(--color-text);
-  border-color: var(--color-text);
+  color: var(--color-text);
   font-weight: 600;
 }
-.button--quiet {
-  background: var(--color-surface);
+.button--row {
+  border-block-end-color: var(--color-rule);
+}
+.button--forward::after {
+  content: '';
+  flex: 0 0 .45rem;
+  height: .45rem;
+  margin-inline-end: .2rem;
+  border-block-start: 1px solid;
+  border-inline-end: 1px solid;
+  transform: rotate(45deg);
 }
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
+}
+::selection {
+  background: var(--color-focus);
+  color: var(--color-bg);
 }
 .sr-only {
   position: absolute;

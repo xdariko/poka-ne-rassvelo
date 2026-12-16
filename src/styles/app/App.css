@@ -1,77 +1,81 @@
 .novel {
-  --frame: clamp(1rem, 5vw, 4rem);
+  --screen-gutter: clamp(1rem, 5vw, 4rem);
+  --screen-top: max(1rem, env(safe-area-inset-top));
+  --screen-right: max(var(--screen-gutter), env(safe-area-inset-right));
+  --screen-bottom: max(1rem, env(safe-area-inset-bottom));
+  --screen-left: max(var(--screen-gutter), env(safe-area-inset-left));
   min-height: 100vh;
   min-height: 100dvh;
-  box-sizing: border-box;
-  padding: max(1rem, env(safe-area-inset-top)) max(var(--frame), env(safe-area-inset-right))
-  max(1rem, env(safe-area-inset-bottom)) max(var(--frame), env(safe-area-inset-left));
   display: grid;
+  grid-template-columns: var(--screen-left) [content-start] minmax(0, 1fr) [content-end] var(--screen-right);
+  grid-template-rows: var(--screen-top) [content-start] minmax(0, 1fr) [content-end] var(--screen-bottom);
   background: var(--color-bg);
 }
+.novel__center, .novel__calendar {
+  grid-area: content;
+}
+.novel__opening, .novel__scene {
+  grid-area: 1 / 1 / -1 / -1;
+}
 .novel__opening {
-  align-self: center;
-  justify-self: center;
-  width: min(100%, 74rem);
+  --opening-shade: linear-gradient(90deg, rgb(12 14 15 / 97%), rgb(12 14 15 / 77%) 34%, rgb(12 14 15 / 16%) 72%);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(10rem, 16rem);
-  align-items: end;
-  gap: clamp(2rem, 8vw, 8rem);
-  border-block: 1px solid var(--color-border);
-  padding-block: clamp(2.5rem, 9vh, 7rem);
+  align-content: end;
+  padding: var(--screen-top) var(--screen-right) max(var(--screen-bottom), 8vh) var(--screen-left);
+  background: var(--opening-shade), url('../../assets/demo-winter-window.webp') center / cover no-repeat var(--color-bg);
+}
+.novel__opening-content {
+  display: grid;
+  gap: clamp(1.4rem, 5vh, 3rem);
+  width: min(100%, 75rem);
+  margin-inline: auto;
 }
 .novel__title {
   margin: 0;
-  font: 400 clamp(3.2rem, 10.4vw, 9.5rem)/.87 var(--font-story);
-  letter-spacing: -.075em;
+  font: 500 clamp(3rem, 9vw, 6rem)/1.02 var(--font-display);
+  text-transform: uppercase;
 }
 .novel__menu {
   display: grid;
+  width: min(100%, 16rem);
 }
-.novel__menu .button {
-  background: transparent;
-  color: var(--color-text);
-  border: 0;
-  border-bottom: 1px solid var(--color-border);
-  padding-inline: .5rem;
-}
-.novel__menu .button--primary {
-  border-bottom-color: var(--color-accent);
-}
-.novel__menu .button:enabled:hover {
-  background: var(--color-surface);
-  color: var(--color-accent);
-}
-@media (max-width: 42rem) {
+@media (max-width: 38rem) {
   .novel__opening {
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(2rem, 8vh, 4rem);
+    --opening-shade: linear-gradient(0deg, var(--color-bg), rgb(12 14 15 / 78%) 46%, rgb(12 14 15 / 12%) 83%);
   }
   .novel__title {
-    font-size: clamp(3rem, 15vw, 6rem);
+    font-size: clamp(2.65rem, 12vw, 4.25rem);
+  }
+}
+@media (max-height: 31rem) {
+  .novel__title {
+    font-size: clamp(2.5rem, 12vh, 4rem);
   }
 }
 .novel__center {
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 1.5rem;
+  gap: .9rem;
+  text-align: center;
 }
 .novel__date {
   margin: 0;
-  font: 400 clamp(2.5rem, 8vw, 5rem)/1.1 var(--font-story);
+  font: 400 clamp(2rem, 7vw, 3.75rem)/1.1 var(--font-display);
+  text-wrap: balance;
 }
 .novel__notice {
-  width: min(100%, 30rem);
-  padding: 1.5rem;
-  background: var(--color-surface);
-  border-block: 1px solid var(--color-border);
+  width: min(100%, 28rem);
 }
-.novel__notice h2 {
-  margin: 0;
+.novel__notice-text {
+  margin: 1rem 0 1.25rem;
+  color: var(--color-muted);
+  text-wrap: pretty;
 }
 .novel__actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: .5rem;
 }
 .screen-fade-enter-active, .screen-fade-leave-active {
@@ -81,6 +85,9 @@
   opacity: 0;
 }
 .novel--no-effects .screen-fade-enter-active, .novel--no-effects .screen-fade-leave-active {
+  transition: none;
+}
+.novel--no-effects .button__label {
   transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
