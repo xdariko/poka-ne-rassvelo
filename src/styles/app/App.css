@@ -11,7 +11,7 @@
   grid-template-rows: var(--screen-top) [content-start] minmax(0, 1fr) [content-end] var(--screen-bottom);
   background: #000;
 }
-.novel__center, .novel__calendar {
+.novel__center {
   grid-area: content;
 }
 .novel__opening, .novel__scene {
@@ -22,7 +22,7 @@
   display: grid;
   align-content: end;
   padding: var(--screen-top) var(--screen-right) max(var(--screen-bottom), 8vh) var(--screen-left);
-  background: var(--opening-shade), var(--opening-art, url('../../assets/demo-winter-window.webp')) center / cover no-repeat var(--color-bg);
+  background: var(--opening-shade), var(--opening-art, none) center / cover no-repeat var(--color-bg);
 }
 .novel__opening-content {
   display: grid;

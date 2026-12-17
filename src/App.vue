@@ -58,7 +58,7 @@
 import { computed, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
 import GameOverlay from './components/GameOverlay.vue'
 import SceneReader from './components/SceneReader.vue'
-import { firstScene, illustration, scenes, type SceneId, type Settings } from './prototype'
+import { firstScene, illustration, scenes, type SceneId, type Settings } from './content/story'
 
 const screen = shallowRef<'menu' | 'warning' | 'date' | 'scene' | 'ending'>('menu')
 const overlay = shallowRef<'pause' | 'settings' | null>(null)

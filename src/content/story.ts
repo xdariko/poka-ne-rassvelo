@@ -1,4 +1,4 @@
-import story from './content/before-v1/story.json'
+import story from './before-v1/story.json'
 
 export type Choice = { label: string; next: SceneId }
 export type SceneId = string
@@ -22,7 +22,7 @@ export type Scene = {
 export const scenes = story.scenes as Record<SceneId, Scene>
 export const firstScene = story.start
 
-const illustrationFiles = import.meta.glob<string>('./assets/before-v1/*.webp', {
+const illustrationFiles = import.meta.glob<string>('../assets/before-v1/*.webp', {
   eager: true,
   import: 'default',
   query: '?url',

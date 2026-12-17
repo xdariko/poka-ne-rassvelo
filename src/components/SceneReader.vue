@@ -32,7 +32,7 @@
 
 <script setup lang="ts">
 import { computed, shallowRef, useTemplateRef, watch } from 'vue'
-import { illustration, type Scene, type SceneId } from '../prototype'
+import { illustration, type Scene, type SceneId } from '../content/story'
 
 const { scene, frame, censorship } = defineProps<{ scene: Scene; frame: string | undefined; censorship: boolean }>()
 const emit = defineEmits<{ advance: []; choose: [next: SceneId]; pause: [] }>()

@@ -26,7 +26,7 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, useTemplateRef, watch } from 'vue'
-import type { Settings } from '../prototype'
+import type { Settings } from '../content/story'
 
 const props = defineProps<{ kind: 'pause' | 'settings'; settings: Settings; inGame: boolean }>()
 const emit = defineEmits<{
