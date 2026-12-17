@@ -1,48 +1,39 @@
-import winterWindow from './assets/demo-winter-window.webp'
+import story from './content/before-v1/story.json'
 
 export type Choice = { label: string; next: SceneId }
-export type SceneId = 'opening' | 'door' | 'open' | 'wait' | 'january'
+export type SceneId = string
 
 export type Scene = {
   date: string
-  tone: 'night' | 'hall' | 'morning'
-  background?: string
+  location: string
+  tone: 'night' | 'black' | 'white'
+  frame?: string
+  frameSequence?: { frame: string; duration: number }[]
+  title?: string
+  duration?: number
+  inscription?: string
+  cue?: boolean
   speaker?: string
   text: string
   choices?: Choice[]
   next?: SceneId
 }
 
-export const scenes: Record<SceneId, Scene> = {
-  opening: {
-    date: '31 декабря', tone: 'night',
-    background: winterWindow,
-    text: 'Свет из окна напротив падает на подоконник. На лестнице кто-то останавливается между этажами. Глеб прислушивается и ждёт, пока шаги повторятся.',
-    next: 'door',
-  },
-  door: {
-    date: '31 декабря', tone: 'hall', speaker: 'Голос за дверью',
-    background: winterWindow,
-    text: 'Глеб, ты дома?',
-    choices: [
-      { label: 'Открыть дверь', next: 'open' },
-      { label: 'Остаться у двери и подождать, пока шаги стихнут', next: 'wait' },
-    ],
-  },
-  open: {
-    date: '31 декабря', tone: 'hall',
-    background: winterWindow,
-    text: 'Глеб открывает дверь. На площадку ложится полоска света.',
-  },
-  wait: {
-    date: '31 декабря', tone: 'hall',
-    background: winterWindow,
-    text: 'Глеб ждёт. Свет в подъезде гаснет, и за дверью снова тихо.',
-  },
-  january: {
-    date: '5 января', tone: 'morning', speaker: 'Глеб',
-    text: 'Пять дней. Надо позвонить Роме.',
-  },
+export const scenes = story.scenes as Record<SceneId, Scene>
+export const firstScene = story.start
+
+const illustrationFiles = import.meta.glob<string>('./assets/before-v1/*.webp', {
+  eager: true,
+  import: 'default',
+  query: '?url',
+})
+const illustrations = new Map(Object.entries(illustrationFiles).map(([path, url]) => {
+  const filename = path.slice(path.lastIndexOf('/') + 1)
+  return [filename.replace(/^\d{3}-/, '').replace(/\.webp$/, ''), url] as const
+}))
+
+export function illustration(frame: string | undefined) {
+  return frame ? illustrations.get(frame) : undefined
 }
 
 export type Settings = { sound: boolean; effects: boolean; censorship: boolean }

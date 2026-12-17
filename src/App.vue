@@ -1,7 +1,7 @@
 <template>
   <main class="novel" :class="{ 'novel--no-effects': !settings.effects }">
     <Transition name="screen-fade" mode="out-in">
-      <section v-if="screen === 'menu'" key="menu" class="novel__opening" aria-labelledby="title">
+      <section v-if="screen === 'menu'" key="menu" class="novel__opening" :style="menuArt" aria-labelledby="title">
         <div class="novel__opening-content">
           <h1 id="title" class="novel__title">Пока не<br />рассвело</h1>
           <nav class="novel__menu" aria-label="Главное меню">
@@ -32,17 +32,16 @@
       </section>
 
       <section v-else-if="screen === 'date'" key="date" class="novel__center novel__date-card">
-        <h2 class="novel__date">31 декабря</h2>
+        <h2 class="novel__date">День 31</h2>
       </section>
 
-      <SceneReader v-else-if="screen === 'scene'" key="scene" ref="reader" class="novel__scene" :class="{ 'novel__scene--opening': openingScene }" :scene="current"
+      <SceneReader v-else-if="screen === 'scene'" key="scene" ref="reader" class="novel__scene"
+        :class="{ 'novel__scene--opening': openingScene }" :scene="current" :frame="currentFrame"
+        :censorship="settings.censorship"
         @pause="overlay = 'pause'" @advance="advance" @choose="showScene" />
 
-      <CalendarTransition v-else-if="screen === 'calendar'" key="calendar" class="novel__calendar"
-        :animate="settings.effects && !reducedMotion.matches" @complete="showScene('january')" />
-
       <section v-else key="ending" class="novel__center">
-        <h2 class="novel__date">Конец демо</h2>
+        <h2 class="novel__date">Конец первой части</h2>
         <button class="button button--primary button--forward" @click="goToMenu">
           <span class="button__label">В главное меню</span>
         </button>
@@ -57,29 +56,72 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
-import CalendarTransition from './components/CalendarTransition.vue'
 import GameOverlay from './components/GameOverlay.vue'
 import SceneReader from './components/SceneReader.vue'
-import { scenes, type SceneId, type Settings } from './prototype'
+import { firstScene, illustration, scenes, type SceneId, type Settings } from './prototype'
 
-const screen = shallowRef<'menu' | 'warning' | 'date' | 'scene' | 'calendar' | 'ending'>('menu')
+const screen = shallowRef<'menu' | 'warning' | 'date' | 'scene' | 'ending'>('menu')
 const overlay = shallowRef<'pause' | 'settings' | null>(null)
-const position = shallowRef<SceneId>('opening')
+const position = shallowRef<SceneId>(firstScene)
 const checkpoint = shallowRef<SceneId | null>(null)
 const settings = shallowRef<Settings>({ sound: true, effects: true, censorship: true })
 const current = computed(() => scenes[position.value])
+const frameIndex = shallowRef(0)
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+const reducedMotion = shallowRef(motionPreference.matches)
+const sequenceFrame = computed(() => settings.value.effects && !reducedMotion.value
+  ? current.value.frameSequence?.[frameIndex.value]
+  : undefined)
+const currentFrame = computed(() => sequenceFrame.value?.frame ?? current.value.frame)
 const reader = useTemplateRef('reader')
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const openingScene = shallowRef(false)
+const windowArt = illustration('window-fifth')
+const menuArt = windowArt ? { '--opening-art': `url(${JSON.stringify(windowArt)})` } : undefined
 
 watch(screen, (value, _previous, onCleanup) => {
   if (value !== 'date') return
-  const timer = window.setTimeout(() => showScene('opening'), 2200)
+  const timer = window.setTimeout(() => showScene(firstScene), 2200)
   onCleanup(() => window.clearTimeout(timer))
 })
 
-onMounted(() => window.addEventListener('keydown', handleKeydown))
-onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
+watch([screen, position, overlay], ([activeScreen, _position, activeOverlay], _previous, onCleanup) => {
+  if (activeScreen !== 'scene' || activeOverlay || !current.value.duration) return
+  const timer = window.setTimeout(advance, current.value.duration)
+  onCleanup(() => window.clearTimeout(timer))
+})
+
+watch([screen, sequenceFrame, overlay], ([activeScreen, shot, activeOverlay], _previous, onCleanup) => {
+  if (activeScreen !== 'scene' || !shot || activeOverlay) return
+  const timer = window.setTimeout(() => { frameIndex.value += 1 }, shot.duration)
+  onCleanup(() => window.clearTimeout(timer))
+})
+
+watch(current, (scene) => {
+  const nextScene = scene.next ? scenes[scene.next] : undefined
+  const frames = new Set([
+    ...scene.frameSequence?.map(shot => shot.frame) ?? [],
+    ...nextScene?.frameSequence?.map(shot => shot.frame) ?? [],
+    nextScene?.frame,
+  ])
+  if (!scene.frameSequence?.length) frames.delete(scene.frame)
+  for (const frame of frames) {
+    const url = illustration(frame)
+    if (url) new Image().src = url
+  }
+}, { immediate: true })
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown)
+  motionPreference.addEventListener('change', updateMotionPreference)
+})
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown)
+  motionPreference.removeEventListener('change', updateMotionPreference)
+})
+
+function updateMotionPreference(event: MediaQueryListEvent) {
+  reducedMotion.value = event.matches
+}
 
 function handleKeydown(event: KeyboardEvent) {
   if (overlay.value || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
@@ -115,6 +157,7 @@ function handleKeydown(event: KeyboardEvent) {
 
 function showScene(next: SceneId) {
   openingScene.value = screen.value === 'date'
+  frameIndex.value = 0
   position.value = next
   checkpoint.value = next
   screen.value = 'scene'
@@ -131,11 +174,9 @@ function resume() {
 function advance() {
   if (current.value.next) {
     showScene(current.value.next)
-  } else if (position.value === 'january') {
+  } else if (!current.value.choices) {
     checkpoint.value = null
     screen.value = 'ending'
-  } else {
-    screen.value = 'calendar'
   }
 }
 

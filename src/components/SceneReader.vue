@@ -1,6 +1,8 @@
 <template>
   <section class="reader" :data-tone="scene.tone" aria-label="Сцена">
     <div class="reader__background" :style="backgroundStyle" aria-hidden="true"></div>
+    <h2 v-if="scene.title" class="reader__title">{{ scene.title }}</h2>
+    <span v-if="scene.inscription" class="reader__inscription">{{ scene.inscription }}</span>
     <header class="reader__header">
       <span class="reader__date">{{ scene.date }}</span>
       <button class="button reader__pause" @click="$emit('pause')">
@@ -9,7 +11,8 @@
     </header>
     <div class="reader__dialogue" :class="{ 'reader__dialogue--choice': scene.choices }">
       <p v-if="scene.speaker" class="reader__speaker">{{ scene.speaker }}</p>
-      <div class="reader__line" tabindex="0" aria-live="polite">{{ scene.text }}</div>
+      <div v-if="scene.text" class="reader__line" :class="{ 'reader__line--cue': scene.cue }" tabindex="0"
+        aria-live="polite">{{ text }}</div>
       <div v-if="scene.choices" ref="choiceList" class="reader__choices" role="group" aria-label="Варианты действий">
         <button v-for="(choice, index) in scene.choices" :key="choice.next"
           class="button button--row reader__choice"
@@ -29,17 +32,19 @@
 
 <script setup lang="ts">
 import { computed, shallowRef, useTemplateRef, watch } from 'vue'
-import type { Scene, SceneId } from '../prototype'
+import { illustration, type Scene, type SceneId } from '../prototype'
 
-const { scene } = defineProps<{ scene: Scene }>()
+const { scene, frame, censorship } = defineProps<{ scene: Scene; frame: string | undefined; censorship: boolean }>()
 const emit = defineEmits<{ advance: []; choose: [next: SceneId]; pause: [] }>()
 const choiceList = useTemplateRef('choiceList')
 const selectedChoice = shallowRef(0)
 watch(() => scene, () => { selectedChoice.value = 0 })
 
-const backgroundStyle = computed(() => scene.background
-  ? { backgroundImage: `url(${JSON.stringify(scene.background)})` }
+const background = computed(() => illustration(frame))
+const backgroundStyle = computed(() => background.value
+  ? { backgroundImage: `url(${JSON.stringify(background.value)})` }
   : undefined)
+const text = computed(() => censorship ? scene.text.replace(/блядь/giu, '*****') : scene.text)
 
 function focusChoice(direction: 1 | -1) {
   const buttons = Array.from(choiceList.value?.querySelectorAll('button') ?? [])
