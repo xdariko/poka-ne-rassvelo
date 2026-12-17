@@ -35,10 +35,18 @@
         <h2 class="novel__date">День 31</h2>
       </section>
 
-      <SceneReader v-else-if="screen === 'scene'" key="scene" ref="reader" class="novel__scene"
-        :class="{ 'novel__scene--opening': openingScene }" :scene="current" :frame="currentFrame"
+      <SceneReader v-else-if="screen === 'scene'" 
+        key="scene"
+        ref="reader" 
+        class="novel__scene"
+        :class="{ 'novel__scene--opening': openingScene }" 
+        :scene="current" 
+        :frame="currentFrame"
         :censorship="settings.censorship"
-        @pause="overlay = 'pause'" @advance="advance" @choose="showScene" />
+        @pause="overlay = 'pause'" 
+        @advance="advance" 
+        @choose="showScene" 
+      />
 
       <section v-else key="ending" class="novel__center">
         <h2 class="novel__date">Конец первой части</h2>
@@ -48,9 +56,15 @@
       </section>
     </Transition>
 
-    <GameOverlay v-if="overlay" :kind="overlay" :settings="settings"
-      :in-game="screen === 'scene'" @close="closeOverlay" @menu="goToMenu"
-      @settings="overlay = 'settings'" @toggle="toggleSetting" />
+    <GameOverlay v-if="overlay" 
+      :kind="overlay" 
+      :settings="settings"
+      :in-game="screen === 'scene'" 
+      @close="closeOverlay" 
+      @menu="goToMenu"
+      @settings="overlay = 'settings'" 
+      @toggle="toggleSetting" 
+    />
   </main>
 </template>
 
@@ -69,9 +83,7 @@ const current = computed(() => scenes[position.value])
 const frameIndex = shallowRef(0)
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
 const reducedMotion = shallowRef(motionPreference.matches)
-const sequenceFrame = computed(() => settings.value.effects && !reducedMotion.value
-  ? current.value.frameSequence?.[frameIndex.value]
-  : undefined)
+const sequenceFrame = computed(() => settings.value.effects && !reducedMotion.value ? current.value.frameSequence?.[frameIndex.value] : undefined)
 const currentFrame = computed(() => sequenceFrame.value?.frame ?? current.value.frame)
 const reader = useTemplateRef('reader')
 const openingScene = shallowRef(false)
@@ -97,13 +109,13 @@ watch([screen, sequenceFrame, overlay], ([activeScreen, shot, activeOverlay], _p
 })
 
 watch(current, (scene) => {
-  const nextScene = scene.next ? scenes[scene.next] : undefined
-  const frames = new Set([
-    ...scene.frameSequence?.map(shot => shot.frame) ?? [],
-    ...nextScene?.frameSequence?.map(shot => shot.frame) ?? [],
-    nextScene?.frame,
-  ])
-  if (!scene.frameSequence?.length) frames.delete(scene.frame)
+  const targets = scene.choices?.map(choice => choice.next) ?? (scene.next ? [scene.next] : [])
+  const frames = new Set<string>()
+  for (const fragment of [scene, ...targets.map(id => scenes[id])]) {
+    if (fragment.frame) frames.add(fragment.frame)
+    for (const shot of fragment.frameSequence ?? []) frames.add(shot.frame)
+  }
+  if (scene.frame) frames.delete(scene.frameSequence?.[0]?.frame ?? scene.frame)
   for (const frame of frames) {
     const url = illustration(frame)
     if (url) new Image().src = url
@@ -145,7 +157,6 @@ function handleKeydown(event: KeyboardEvent) {
 
   if (event.key !== ' ' || screen.value !== 'scene') return
 
-  // Keep the native Space action when a control or editable field has focus.
   const target = event.target
   if (target instanceof HTMLElement && (target.isContentEditable || target.closest('button, input, select, textarea'))) return
 

@@ -1,6 +1,7 @@
 <template>
   <dialog ref="dialog" class="overlay" aria-labelledby="overlay-title" @cancel.prevent="emit('close')">
     <h2 id="overlay-title" class="overlay__title">{{ kind === 'pause' ? 'Пауза' : 'Настройки' }}</h2>
+
     <div v-if="kind === 'pause'" class="overlay__actions">
       <button class="button button--row button--primary button--forward" autofocus
         @click="emit('close')"><span class="button__label">Продолжить</span></button>
@@ -11,6 +12,7 @@
         <span class="button__label">В главное меню</span>
       </button>
     </div>
+
     <div v-else class="overlay__actions">
       <label v-for="option in switches" :key="option.key" class="overlay__switch">
         {{ option.label }}
@@ -29,9 +31,7 @@ import { onBeforeUnmount, onMounted, useTemplateRef, watch } from 'vue'
 import type { Settings } from '../content/story'
 
 const props = defineProps<{ kind: 'pause' | 'settings'; settings: Settings; inGame: boolean }>()
-const emit = defineEmits<{
-  close: []; menu: []; settings: []; toggle: [key: keyof Settings]
-}>()
+const emit = defineEmits<{ close: []; menu: []; settings: []; toggle: [key: keyof Settings] }>()
 const dialog = useTemplateRef('dialog')
 const switches = [
   { key: 'sound', label: 'Звук' },
@@ -41,7 +41,5 @@ const switches = [
 
 onMounted(() => dialog.value?.showModal())
 onBeforeUnmount(() => dialog.value?.close())
-watch(() => props.kind, () => dialog.value?.querySelector<HTMLElement>('[autofocus]')?.focus(), {
-  flush: 'post',
-})
+watch(() => props.kind, () => dialog.value?.querySelector<HTMLElement>('[autofocus]')?.focus(), { flush: 'post', })
 </script>

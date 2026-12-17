@@ -27,6 +27,7 @@ const illustrationFiles = import.meta.glob<string>('../assets/before-v1/**/*.web
   import: 'default',
   query: '?url',
 })
+
 const illustrations = new Map(Object.entries(illustrationFiles).map(([path, url]) => {
   const filename = path.slice(path.lastIndexOf('/') + 1)
   return [filename.replace(/^\d{3}-/, '').replace(/\.webp$/, ''), url] as const

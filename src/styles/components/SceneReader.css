@@ -28,6 +28,29 @@
   z-index: -1;
   background: var(--scene-color) center / cover no-repeat;
 }
+@media (max-aspect-ratio: 1/1) {
+  .reader__background--wide {
+    overflow: hidden;
+    background-size: 0;
+  }
+  .reader__background--wide::before, .reader__background--wide::after {
+    content: '';
+    position: absolute;
+    background-image: inherit;
+    background-position: center;
+    background-size: cover;
+  }
+  .reader__background--wide::before {
+    inset: -10%;
+    filter: blur(2rem) brightness(.48);
+  }
+  .reader__background--wide::after {
+    inset: 38% 0 auto;
+    transform: translateY(-50%);
+    aspect-ratio: 16 / 10;
+    mask-image: linear-gradient(transparent, black 15% 85%, transparent);
+  }
+}
 .reader__header {
   position: relative;
   display: flex;

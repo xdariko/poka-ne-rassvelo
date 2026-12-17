@@ -1,18 +1,23 @@
 <template>
   <section class="reader" :data-tone="scene.tone" aria-label="Сцена">
-    <div class="reader__background" :style="backgroundStyle" aria-hidden="true"></div>
+    <div class="reader__background" :class="{ 'reader__background--wide': frame && wideFrames.has(frame) }"
+      :style="backgroundStyle" aria-hidden="true"></div>
     <h2 v-if="scene.title" class="reader__title">{{ scene.title }}</h2>
     <span v-if="scene.inscription" class="reader__inscription">{{ scene.inscription }}</span>
+
     <header class="reader__header">
       <span class="reader__date">{{ scene.date }}</span>
       <button class="button reader__pause" @click="$emit('pause')">
         <span class="button__label">Пауза</span>
       </button>
     </header>
+
     <div class="reader__dialogue" :class="{ 'reader__dialogue--choice': scene.choices }">
       <p v-if="scene.speaker" class="reader__speaker">{{ scene.speaker }}</p>
       <div v-if="scene.text" class="reader__line" :class="{ 'reader__line--cue': scene.cue }" tabindex="0"
-        aria-live="polite">{{ text }}</div>
+        aria-live="polite">{{ text }}
+      </div>
+
       <div v-if="scene.choices" ref="choiceList" class="reader__choices" role="group" aria-label="Варианты действий">
         <button v-for="(choice, index) in scene.choices" :key="choice.next"
           class="button button--row reader__choice"
@@ -22,11 +27,13 @@
           <span class="button__label">{{ choice.label }}</span>
         </button>
       </div>
+ 
       <button v-else class="button button--primary button--forward reader__next"
         aria-keyshortcuts="Space" @click="$emit('advance')">
         <span class="button__label">Далее</span>
       </button>
     </div>
+
   </section>
 </template>
 
@@ -40,10 +47,15 @@ const choiceList = useTemplateRef('choiceList')
 const selectedChoice = shallowRef(0)
 watch(() => scene, () => { selectedChoice.value = 0 })
 
+// Keep characters on opposite sides of the shot visible on narrow screens.
+const wideFrames = new Set([
+  'office-day-occupied', 'office-roma-doorway', 'dorm-corridor', 'dorm-from-stove',
+  'canteen-lunch', 'canteen-table-gleb-tonya', 'canteen-after-lunch', 'ops-birthday',
+  'bus-cafe-window-table', 'ops-photos-window', 'ops-last-sunset', 'ops-dinner-before',
+  'ops-fight-aftermath', 'ops-roma-blocks-door', 'ops-hall-tonya', 'komsomolskaya-entry',
+])
 const background = computed(() => illustration(frame))
-const backgroundStyle = computed(() => background.value
-  ? { backgroundImage: `url(${JSON.stringify(background.value)})` }
-  : undefined)
+const backgroundStyle = computed(() => background.value ? { backgroundImage: `url(${JSON.stringify(background.value)})` } : undefined)
 const text = computed(() => censorship ? scene.text.replace(/блядь/giu, '*****') : scene.text)
 
 function focusChoice(direction: 1 | -1) {
