@@ -22,7 +22,7 @@ export type Scene = {
 export const scenes = story.scenes as Record<SceneId, Scene>
 export const firstScene = story.start
 
-const illustrationFiles = import.meta.glob<string>('../assets/before-v1/*.webp', {
+const illustrationFiles = import.meta.glob<string>('../assets/before-v1/**/*.webp', {
   eager: true,
   import: 'default',
   query: '?url',
