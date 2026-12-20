@@ -49,6 +49,18 @@ watch(() => scene, () => { selectedChoice.value = 0 })
 
 // Keep characters on opposite sides of the shot visible on narrow screens.
 const wideFrames = new Set([
+  'prologue-bedroom', 'prologue-crutch', 'prologue-kitchen',
+  'prologue-kitchen-wall', 'prologue-landing', 'window-fifth',
+  'prologue-cutaway-house', 'home-bed-dawn', 'home-ceiling-dawn',
+  'home-alarm-reach', 'hand-under-blanket', 'home-living',
+  'home-door-inside', 'home-kitchen-day', 'home-kitchen-evening',
+  'home-kitchen-night', 'home-balcony-day', 'home-coffee',
+  'office-day', 'office-evening', 'office-evening-after-roma',
+  'office-stepanych-writes', 'office-refusal-drawer', 'office-refusal-on-desk',
+  'office-refusal-off-desk', 'refusal-paper-corner', 'canteen-empty',
+  'canteen-fridge', 'briefing-empty', 'briefing-hall',
+  'tonya-container', 'tonya-take', 'nina-peephole',
+  'nina-raised-sleeve', 'nina-leaving',
   'office-day-occupied', 'office-roma-doorway', 'dorm-corridor', 'dorm-from-stove',
   'canteen-lunch', 'canteen-table-gleb-tonya', 'canteen-after-lunch', 'ops-birthday',
   'bus-cafe-window-table', 'ops-photos-window', 'ops-last-sunset', 'ops-dinner-before',

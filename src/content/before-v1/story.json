@@ -21,7 +21,7 @@
       "frame": "prologue-kitchen-wall",
       "next": "chapter-01-005",
       "frameSequence": [
-        { "frame": "home-kitchen-evening", "duration": 900 }
+        { "frame": "prologue-kitchen", "duration": 1050 }
       ]
     },
     "chapter-01-005": {
@@ -208,7 +208,10 @@
       "location": "Квартира. Утро",
       "text": "На балконе он щурится. Солнце висит над комбинатом так низко, что освещает ровно одну створку дома напротив. На ней бумажная снежинка с загнутым лучом. Вчера свет бил в то же окно, и Глеб видел, как кто-то снял с подоконника чашку. Сегодня там пусто.",
       "tone": "night",
-      "frame": "home-balcony-day",
+      "frameSequence": [
+        { "frame": "home-balcony-day", "duration": 1600 }
+      ],
+      "frame": "home-window-snowflake",
       "next": "chapter-02-010"
     },
     "chapter-02-010": {
@@ -259,7 +262,7 @@
       "location": "Отдел. До планёрки",
       "text": "Рома выводит в ежедневнике сегодняшнее число. Ему для этого даже календарь не нужен. Глеб с утра первым делом смотрит, какую дату поставил дежурный. К вечеру, когда надо вспомнить, кто и во сколько звонил, Глеб спрашивает у Ромы. У того всё записано.",
       "tone": "night",
-      "frame": "office-roma-dialogue",
+      "frame": "office-roma-writes",
       "next": "chapter-02-018"
     },
     "chapter-02-018": {
@@ -303,7 +306,7 @@
       "location": "Отдел. До планёрки",
       "text": "Рома опускает ручку на первую строчку под датой.",
       "tone": "night",
-      "frame": "office-roma-dialogue",
+      "frame": "office-roma-writes",
       "next": "chapter-02-023"
     },
     "chapter-02-023": {
@@ -397,7 +400,7 @@
       "location": "Отдел. До планёрки",
       "text": "Пока Глеб снимает куртку, Степаныч возвращает очки на нос и вписывает своё слово.",
       "tone": "night",
-      "frame": "office-day-occupied",
+      "frame": "office-stepanych-writes",
       "next": "chapter-02-035"
     },
     "chapter-02-035": {
@@ -468,7 +471,7 @@
       "location": "Буфет",
       "text": "Глеб мог бы сказать, что завтракал. Тоня спросит чем, а утренний кофе она в зачёт не берёт. Он снимает контейнер с полки. Только тогда она закрывает дверцу.",
       "tone": "night",
-      "frame": "tonya-container",
+      "frame": "tonya-take",
       "next": "chapter-02-044"
     },
     "chapter-02-044": {
@@ -476,6 +479,9 @@
       "location": "Планёрка",
       "text": "В актовом зале Глеб занимает край первого ряда. Отсюда можно встать, не поднимая никого с места. Рома раскрывает ежедневник на колене.",
       "tone": "night",
+      "frameSequence": [
+        { "frame": "briefing-empty", "duration": 750 }
+      ],
       "frame": "briefing-hall",
       "next": "chapter-02-045"
     },
@@ -509,7 +515,10 @@
       "location": "Планёрка",
       "text": "Рядом с фамилией пустая строка. Глеб переворачивает лист, хотя и так знает, что на обороте ничего. Остальные четыре смерти разошлись по своим папкам, и в каждой нашлось удобное объяснение. В одной выпил и замёрз, в другой был весь в долгах, в третьей жена ушла. Придвинь папки друг к другу, и сразу вылезает смена. Одна на всех пятерых.",
       "tone": "night",
-      "frame": "refusal-line",
+      "frameSequence": [
+        { "frame": "refusal-line", "duration": 1300 }
+      ],
+      "frame": "refusal-back",
       "next": "chapter-02-049"
     },
     "chapter-02-049": {
@@ -544,7 +553,7 @@
       "location": "Планёрка",
       "text": "У Ромы щёлкает ручка. Потом ещё раз, тише.",
       "tone": "night",
-      "frame": "briefing-hall",
+      "frame": "briefing-pen",
       "next": "chapter-02-053"
     },
     "chapter-02-053": {
@@ -661,7 +670,10 @@
       "location": "Квартира. Поздний вечер",
       "text": "Шаги заканчиваются у его двери. Глеб кладёт вилку и выключает телевизор посреди смеха. Пульт в руке, на лестнице тоже тихо.",
       "tone": "night",
-      "frame": "home-door-inside",
+      "frameSequence": [
+        { "frame": "home-living", "duration": 850 }
+      ],
+      "frame": "home-remote",
       "next": "chapter-02-066"
     },
     "chapter-02-066": {
@@ -745,7 +757,7 @@
       "location": "Квартира. Поздний вечер",
       "text": "Пока Глеб подбирает первое слово, она уже на ступеньку ниже. Из-за двери видно только платок.",
       "tone": "night",
-      "frame": "prologue-landing",
+      "frame": "nina-leaving",
       "next": "chapter-02-076"
     },
     "chapter-02-075": {
@@ -1041,7 +1053,7 @@
       "location": "Квартира. Вечер",
       "text": "Тихий гул телевизора.",
       "tone": "night",
-      "frame": "home-living",
+      "frame": "previous-home-living",
       "cue": true,
       "next": "chapter-03-032"
     },
@@ -1050,9 +1062,9 @@
       "location": "Квартира. Вечер",
       "text": "Глеб вешает куртку на стул. Рукава пахнут жареным маслом и яичницей. В комнате он включает телевизор и идёт на кухню за кофе. Пока чайник греется, насыпает в кружку две ложки растворимого. Заливает кипятком и ставит чайник обратно.",
       "tone": "night",
-      "frame": "home-kitchen-evening",
+      "frame": "previous-home-kitchen-evening",
       "frameSequence": [
-        { "frame": "home-living", "duration": 1400 }
+        { "frame": "previous-home-living", "duration": 1400 }
       ],
       "next": "chapter-03-033"
     },
@@ -1181,7 +1193,7 @@
       "location": "Отдел. Буфет",
       "text": "Звякает посуда у раздачи.",
       "tone": "night",
-      "frame": "canteen-empty",
+      "frame": "previous-canteen-empty",
       "cue": true,
       "next": "chapter-04-003"
     },
@@ -1312,7 +1324,7 @@
       "frame": "canteen-after-lunch",
       "next": "chapter-04-019",
       "frameSequence": [
-        { "frame": "canteen-empty", "duration": 950 }
+        { "frame": "previous-canteen-empty", "duration": 950 }
       ]
     },
     "chapter-04-019": {
@@ -1436,7 +1448,7 @@
       "frame": "ops-birthday",
       "next": "chapter-04-034",
       "frameSequence": [
-        { "frame": "office-evening", "duration": 850 }
+        { "frame": "previous-office-evening", "duration": 850 }
       ]
     },
     "chapter-04-034": {
@@ -1550,7 +1562,7 @@
       "frame": "birthday-leftovers",
       "next": "chapter-05-002-clean",
       "frameSequence": [
-        { "frame": "office-day", "duration": 950 }
+        { "frame": "previous-office-day", "duration": 950 }
       ]
     },
     "chapter-05-002-clean": {
@@ -1566,10 +1578,10 @@
       "location": "Кабинет оперов. Утро",
       "text": "Пока он возвращается, Глеб успевает дёрнуть нижний ящик. Тот держится. Приходится потянуть на себя и чуть приподнять. Отказ лежит сверху, фамилия на месте, строка пустая.",
       "tone": "night",
-      "frame": "office-refusal-drawer",
+      "frame": "previous-office-refusal-drawer",
       "next": "chapter-05-003",
       "frameSequence": [
-        { "frame": "office-day", "duration": 1000 }
+        { "frame": "previous-office-day", "duration": 1000 }
       ]
     },
     "chapter-05-003": {
@@ -1577,7 +1589,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Пока дома закипал чайник, Глеб успел прокрутить в голове весь лист, хотя обещал себе до утра к нему не возвращаться. Вот опять: Ветров был пьян. Хорошо. Берём пьяного Ветрова, ставим у ворот. Что дальше? В бумаге между выпивкой и смертью места на полстроки, и там уместилось только «таким образом».",
       "tone": "night",
-      "frame": "office-day",
+      "frame": "previous-office-day",
       "next": "chapter-05-004"
     },
     "chapter-05-004": {
@@ -1585,7 +1597,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "С одним этим «таким образом» можно ещё раз пойти к Фомину. Он тем же пальцем прижмёт угол и подождёт, пока Глеб уступит. Нужна вещь, которой на том листе ещё нет.",
       "tone": "night",
-      "frame": "office-day",
+      "frame": "previous-office-day",
       "next": "chapter-05-005"
     },
     "chapter-05-005": {
@@ -1593,7 +1605,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Девятов. На Северную со мной съездишь?",
       "tone": "night",
-      "frame": "office-roma-dialogue",
+      "frame": "previous-office-roma-dialogue",
       "speaker": "Глеб",
       "next": "chapter-05-006"
     },
@@ -1628,7 +1640,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Глеб складывает отказ и возвращает в ящик. Рома всё ещё ждёт, скажет ли он, что они там собираются найти.",
       "tone": "night",
-      "frame": "office-refusal-drawer",
+      "frame": "previous-office-refusal-drawer",
       "next": "chapter-05-010"
     },
     "chapter-05-010": {
@@ -1809,7 +1821,7 @@
       "frame": "ops-photos-window",
       "next": "chapter-06-003",
       "frameSequence": [
-        { "frame": "office-day", "duration": 1000 }
+        { "frame": "previous-office-day", "duration": 1000 }
       ]
     },
     "chapter-06-003": {
@@ -1859,7 +1871,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Я выписал номера кадров. Других в папке нет.",
       "tone": "night",
-      "frame": "office-roma-dialogue",
+      "frame": "previous-office-roma-dialogue",
       "speaker": "Рома",
       "next": "chapter-06-009"
     },
@@ -1876,7 +1888,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Оставь отдельно. С подписью, где сняли.",
       "tone": "night",
-      "frame": "office-roma-dialogue",
+      "frame": "previous-office-roma-dialogue",
       "speaker": "Глеб",
       "next": "chapter-06-011"
     },
@@ -1936,7 +1948,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Он представляется. На другом конце коротко звякает посуда.",
       "tone": "night",
-      "frame": "office-day",
+      "frame": "previous-office-day",
       "next": "chapter-06-018"
     },
     "chapter-06-018": {
@@ -1971,7 +1983,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Глеб кладёт карандаш. В трубке кто-то просит дать сдачу мелочью. Лида, похоже, прикрывает микрофон. Несколько секунд слышно только шорох.",
       "tone": "night",
-      "frame": "office-day",
+      "frame": "previous-office-day",
       "next": "chapter-06-022"
     },
     "chapter-06-022": {
@@ -1988,7 +2000,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Лида отключается. За стеклом водитель во дворе скребёт лобовое карточкой. Успевает расчистить прямоугольник, и на него тут же налипает снег. Глеб записывает рядом с номером «после двух».",
       "tone": "night",
-      "frame": "office-day",
+      "frame": "previous-office-day",
       "next": "chapter-06-024"
     },
     "chapter-06-024": {
@@ -1996,7 +2008,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Мне с тобой?",
       "tone": "night",
-      "frame": "office-roma-dialogue",
+      "frame": "previous-office-roma-dialogue",
       "speaker": "Рома",
       "next": "chapter-06-025"
     },
@@ -2005,7 +2017,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Двое у стойки, один с ежедневником, другой просит отойти. К вечеру даже водители на рейсе будут знать, что за Лидой приходили из полиции.",
       "tone": "night",
-      "frame": "office-day",
+      "frame": "previous-office-day",
       "next": "chapter-06-026"
     },
     "chapter-06-026": {
@@ -2013,7 +2025,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Пока один. Снимки убери в мой ящик.",
       "tone": "night",
-      "frame": "office-roma-dialogue",
+      "frame": "previous-office-roma-dialogue",
       "speaker": "Глеб",
       "next": "chapter-06-027"
     },
@@ -2022,7 +2034,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Рома пробует выдвинуть ящик. Тот не поддаётся.",
       "tone": "night",
-      "frame": "office-refusal-drawer",
+      "frame": "previous-office-refusal-drawer",
       "next": "chapter-06-028"
     },
     "chapter-06-028": {
@@ -2030,7 +2042,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Чуть вверх тяни.",
       "tone": "night",
-      "frame": "office-refusal-drawer",
+      "frame": "previous-office-refusal-drawer",
       "speaker": "Глеб",
       "next": "chapter-06-029"
     },
@@ -2039,7 +2051,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "За спиной дерево скребёт по дереву. Получилось. Теперь ящик в отделе умеют открывать двое.",
       "tone": "night",
-      "frame": "office-refusal-drawer",
+      "frame": "previous-office-refusal-drawer",
       "next": "chapter-06-031"
     },
     "chapter-06-031": {
@@ -2294,7 +2306,7 @@
       "frame": "ops-office-evening",
       "next": "chapter-06-060",
       "frameSequence": [
-        { "frame": "office-evening", "duration": 1000 }
+        { "frame": "previous-office-evening", "duration": 1000 }
       ]
     },
     "chapter-06-060": {
@@ -3070,7 +3082,7 @@
       "frame": "ops-dinner-before",
       "next": "chapter-08-020",
       "frameSequence": [
-        { "frame": "office-evening", "duration": 900 }
+        { "frame": "previous-office-evening", "duration": 900 }
       ]
     },
     "chapter-08-020": {
@@ -3240,7 +3252,7 @@
       "location": "Кабинет оперов. Около шести",
       "text": "В коридоре включают воду. Глеб ждёт, пока она перестанет шуметь. Когда становится тихо, ещё можно извиниться, но он этого не делает.",
       "tone": "night",
-      "frame": "office-evening-after-roma",
+      "frame": "previous-office-evening-after-roma",
       "next": "chapter-08-040"
     },
     "chapter-08-040": {
@@ -3248,7 +3260,7 @@
       "location": "Кабинет оперов. Около шести",
       "text": "Глеб поднимает с пола стул, забирает куртку и выходит из кабинета.",
       "tone": "night",
-      "frame": "office-evening-after-roma",
+      "frame": "previous-office-evening-after-roma",
       "next": "chapter-08-041"
     },
     "chapter-08-041": {
