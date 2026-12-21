@@ -808,7 +808,7 @@
       "location": "Общежитие вахтовиков",
       "text": "Шипит масло на сковороде. Звякают ключи.",
       "tone": "night",
-      "frame": "dorm-empty",
+      "frame": "dorm-pan-scrape",
       "cue": true,
       "next": "chapter-03-004"
     },
@@ -817,18 +817,21 @@
       "location": "Общежитие вахтовиков",
       "text": "С лестницы видно общую кухню. Мужчина в майке прижимает лопатку к сковороде, пытается соскрести белок. Правее, уже за выступом стены, закрытая дверь комнаты. У порога комендантша перебирает связку ключей.",
       "tone": "night",
-      "frame": "dorm-corridor",
-      "next": "chapter-03-005"
+      "frame": "dorm-keys-loose",
+      "next": "chapter-03-005",
+      "frameSequence": [
+        { "frame": "dorm-cook-pan", "duration": 1700 }
+      ]
     },
     "chapter-03-005": {
       "date": "До полярной ночи: 6",
       "location": "Общежитие вахтовиков",
       "text": "Вахтовик на табурете держит кружку обеими руками. На линолеуме перед его ботинками засохло несколько капель крови.",
       "tone": "night",
-      "frame": "dorm-witness-dialogue",
+      "frame": "dorm-boots",
       "next": "chapter-03-006",
       "frameSequence": [
-        { "frame": "dorm-corridor", "duration": 1000 }
+        { "frame": "dorm-witness-dialogue", "duration": 1450 }
       ]
     },
     "chapter-03-006": {
@@ -862,7 +865,7 @@
       "location": "Общежитие вахтовиков",
       "text": "Для начала мне нужно записать вашу фамилию, имя и отчество.",
       "tone": "night",
-      "frame": "dorm-roma-dialogue",
+      "frame": "dorm-roma-blank",
       "speaker": "Рома",
       "next": "chapter-03-010"
     },
@@ -871,7 +874,7 @@
       "location": "Общежитие вахтовиков",
       "text": "Успеешь, Девятов. Покажите, где он лежал.",
       "tone": "night",
-      "frame": "dorm-roma-dialogue",
+      "frame": "dorm-roma-blank",
       "speaker": "Глеб",
       "next": "chapter-03-011"
     },
@@ -880,7 +883,7 @@
       "location": "Общежитие вахтовиков",
       "text": "Вахтовик кивает на порог.",
       "tone": "night",
-      "frame": "dorm-corridor",
+      "frame": "dorm-witness-nod",
       "next": "chapter-03-011-b"
     },
     "chapter-03-011-b": {
@@ -897,7 +900,10 @@
       "text": "Глеб открывает дверь. По линолеуму до самой кровати тянется дорожка капель.",
       "tone": "night",
       "frame": "dorm-threshold-open",
-      "next": "chapter-03-012"
+      "next": "chapter-03-012",
+      "frameSequence": [
+        { "frame": "dorm-door-handle", "duration": 950 }
+      ]
     },
     "chapter-03-012": {
       "date": "До полярной ночи: 6",
@@ -914,14 +920,17 @@
       "text": "Вахтовик поднимает глаза на комендантшу. Она зажимает связку в ладони. Глеб остаётся на корточках. Вахтовик ждёт, что кто-нибудь заполнит паузу. Со сковороды за стеной шипит масло.",
       "tone": "night",
       "frame": "dorm-keys",
-      "next": "chapter-03-014"
+      "next": "chapter-03-014",
+      "frameSequence": [
+        { "frame": "dorm-witness-glance", "duration": 1400 }
+      ]
     },
     "chapter-03-014": {
       "date": "До полярной ночи: 6",
       "location": "Общежитие вахтовиков",
       "text": "Он у кровати лежал. Я его за куртку в коридор вытащил. Думал, там хоть кто-нибудь поможет.",
       "tone": "night",
-      "frame": "dorm-witness-dialogue",
+      "frame": "dorm-witness-down",
       "speaker": "Вахтовик",
       "next": "chapter-03-015"
     },
@@ -930,7 +939,7 @@
       "location": "Общежитие вахтовиков",
       "text": "Ручка у Ромы бежит по ежедневнику. В коридоре человек заметил бы раненого сразу. В комнате тот запросто мог пролежать один.",
       "tone": "night",
-      "frame": "dorm-corridor",
+      "frame": "dorm-threshold-open",
       "next": "chapter-03-016",
       "frameSequence": [
         { "frame": "dorm-writing", "duration": 1500 }
@@ -941,7 +950,7 @@
       "location": "Общежитие вахтовиков",
       "text": "А сразу так и сказать?",
       "tone": "night",
-      "frame": "dorm-witness-dialogue",
+      "frame": "dorm-witness-down",
       "speaker": "Глеб",
       "next": "chapter-03-017"
     },
@@ -950,7 +959,7 @@
       "location": "Общежитие вахтовиков",
       "text": "Я не помню, как он порезался. Мы оба выпили.",
       "tone": "night",
-      "frame": "dorm-witness-dialogue",
+      "frame": "dorm-witness-down",
       "speaker": "Вахтовик",
       "next": "chapter-03-018"
     },
@@ -985,7 +994,7 @@
       "location": "Общежитие вахтовиков",
       "text": "Мужчина кивает на вахтовика. Глеб уже поворачивается к табурету. Рома оставляет ручку на подоконнике и становится у плиты, рядом со свидетелем.",
       "tone": "night",
-      "frame": "dorm-from-stove",
+      "frame": "dorm-notebook-rest",
       "next": "chapter-03-022"
     },
     "chapter-03-022": {
@@ -1010,7 +1019,7 @@
       "location": "Общежитие вахтовиков",
       "text": "Нет. Дверь отсюда не видно.",
       "tone": "night",
-      "frame": "dorm-cook-dialogue",
+      "frame": "dorm-cook-doubt",
       "speaker": "Мужчина у плиты",
       "next": "chapter-03-025"
     },
@@ -1019,8 +1028,11 @@
       "location": "Общежитие вахтовиков",
       "text": "Глеб уже почти спросил вахтовика, зачем тот зашёл. Пришлось бы потом объяснять, почему в протоколе есть наблюдение, которого у свидетеля не было. Он отходит от порога. Рома возвращается за ручкой и ежедневником.",
       "tone": "night",
-      "frame": "dorm-corridor",
-      "next": "chapter-03-026"
+      "frame": "dorm-notebook-return",
+      "next": "chapter-03-026",
+      "frameSequence": [
+        { "frame": "dorm-witness-down", "duration": 1800 }
+      ]
     },
     "chapter-03-026": {
       "date": "До полярной ночи: 6",
@@ -1036,7 +1048,7 @@
       "location": "Общежитие вахтовиков",
       "text": "Рома записывает фамилию. Глеб ждёт, пока тот допишет ещё строчку про дверь.",
       "tone": "night",
-      "frame": "dorm-writing",
+      "frame": "dorm-writing-name",
       "next": "chapter-03-028"
     },
     "chapter-03-028": {
@@ -1044,7 +1056,7 @@
       "location": "Общежитие вахтовиков",
       "text": "На сегодня всё. С раненым поговорим, когда врачи пустят.",
       "tone": "night",
-      "frame": "dorm-corridor",
+      "frame": "dorm-window",
       "speaker": "Глеб",
       "next": "chapter-03-029"
     },
@@ -1061,7 +1073,7 @@
       "location": "Квартира. Вечер",
       "text": "Тихий гул телевизора.",
       "tone": "night",
-      "frame": "previous-home-living",
+      "frame": "home-living",
       "cue": true,
       "next": "chapter-03-032"
     },
@@ -1070,11 +1082,14 @@
       "location": "Квартира. Вечер",
       "text": "Глеб вешает куртку на стул. Рукава пахнут жареным маслом и яичницей. В комнате он включает телевизор и идёт на кухню за кофе. Пока чайник греется, насыпает в кружку две ложки растворимого. Заливает кипятком и ставит чайник обратно.",
       "tone": "night",
-      "frame": "previous-home-kitchen-evening",
+      "frame": "home-coffee-pour",
+      "next": "chapter-03-033",
       "frameSequence": [
-        { "frame": "previous-home-living", "duration": 1400 }
-      ],
-      "next": "chapter-03-033"
+        { "frame": "home-remote", "duration": 900 },
+        { "frame": "home-tv-on", "duration": 1150 },
+        { "frame": "home-kitchen-evening", "duration": 900 },
+        { "frame": "home-coffee-scoop", "duration": 1100 }
+      ]
     },
     "chapter-03-033": {
       "date": "До полярной ночи: 6",
@@ -1116,7 +1131,10 @@
       "text": "Глеб подносит телефон к уху.",
       "tone": "night",
       "frame": "home-gleb-call",
-      "next": "chapter-03-037"
+      "next": "chapter-03-037",
+      "frameSequence": [
+        { "frame": "home-answer-press", "duration": 1050 }
+      ]
     },
     "chapter-03-037": {
       "date": "До полярной ночи: 6",
@@ -1159,7 +1177,10 @@
       "text": "Глеб ставит кружку. По телевизору начинается реклама. На той стороне тишина, и её пока никто не торопится прервать.",
       "tone": "night",
       "frame": "home-kitchen-call",
-      "next": "chapter-03-042"
+      "next": "chapter-03-042",
+      "frameSequence": [
+        { "frame": "home-cup-down", "duration": 1150 }
+      ]
     },
     "chapter-03-042": {
       "date": "До полярной ночи: 6",
@@ -1185,7 +1206,10 @@
       "text": "Глеб нажимает красную кнопку и кладёт телефон экраном вниз. В комнате начинается реклама. Если перезвонить до того, как она кончится, мать решит, что связь оборвалась. Глеб делает глоток кофе. По телевизору уже снова идёт передача.",
       "tone": "night",
       "frame": "home-phone-after-decline",
-      "next": "chapter-03-045"
+      "next": "chapter-03-045",
+      "frameSequence": [
+        { "frame": "home-decline-press", "duration": 1000 }
+      ]
     },
     "chapter-03-045": {
       "date": "До полярной ночи: 6",
