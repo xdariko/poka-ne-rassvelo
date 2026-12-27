@@ -83,6 +83,10 @@ const wideFrames = new Set([
   'home-coffee-scoop', 'home-coffee-pour', 'phone-mom-incoming', 'home-answer-press',
   'home-cup-down', 'home-kitchen-call', 'home-decline-press', 'home-phone-after-decline',
   'canteen-lunch', 'canteen-table-gleb-tonya', 'canteen-after-lunch', 'ops-birthday',
+  'previous-canteen-empty', 'canteen-thread', 'canteen-roll', 'canteen-cigarette', 'canteen-gleb',
+  'canteen-tonya-aside', 'canteen-roma-listens', 'canteen-roma-turn', 'canteen-overfilled-cup',
+  'canteen-spill', 'canteen-potatoes', 'birthday-arrival', 'birthday-cake', 'birthday-guests',
+  'birthday-clink', 'birthday-corner', 'birthday-stepanych',
   'bus-cafe-window-table', 'ops-photos-window', 'ops-last-sunset', 'ops-dinner-before',
   'ops-fight-aftermath', 'ops-roma-blocks-door', 'ops-hall-tonya', 'komsomolskaya-entry',
 ])
