@@ -74,6 +74,7 @@ const wideFrames = new Set([
   'dorm-pan-scrape', 'dorm-cook-pan', 'dorm-keys-loose', 'dorm-keys',
   'dorm-threshold-trace', 'dorm-threshold-open', 'dorm-door-handle',
   'dorm-witness-dialogue', 'dorm-witness-nod', 'dorm-witness-glance', 'dorm-witness-down',
+  'dorm-witness-talk', 'dorm-witness-admits', 'dorm-witness-memory', 'home-gleb-call',
   'dorm-roma-blank', 'dorm-roma-dialogue', 'dorm-roma-stove',
   'dorm-notebook-sill', 'dorm-notebook-rest', 'dorm-notebook-return',
   'dorm-writing', 'dorm-writing-name', 'dorm-fried-eggs',
