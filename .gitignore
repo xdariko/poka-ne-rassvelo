@@ -31,5 +31,39 @@ yarn-error.log*
 .DS_Store
 Thumbs.db
 
-# Local project documentation
-/docs/
+# Keep local documentation private except for image assets
+/docs/**
+!/docs/**/
+!/docs/**/*.[pP][nN][gG]
+!/docs/**/*.[jJ][pP][gG]
+!/docs/**/*.[jJ][pP][eE][gG]
+!/docs/**/*.[wW][eE][bB][pP]
+!/docs/**/*.[gG][iI][fF]
+!/docs/**/*.[aA][vV][iI][fF]
+!/docs/**/*.[sS][vV][gG]
+!/docs/**/*.[bB][mM][pP]
+!/docs/**/*.[tT][iI][fF]
+!/docs/**/*.[tT][iI][fF][fF]
+!/docs/**/*.[hH][eE][iI][cC]
+!/docs/**/*.[hH][eE][iI][fF]
+!/docs/**/*.[jJ][xX][lL]
+!/docs/**/*.[aA][pP][nN][gG]
+!/docs/**/*.[iI][cC][oO]
+
+# Local generation tools, weights, caches and browser profiles
+/docs/**/[cC][oO][mM][fF][yY]*/
+/docs/**/[mM][oO][dD][eE][lL][sS]/
+/docs/**/[cC][hH][eE][cC][kK][pP][oO][iI][nN][tT][sS]/
+/docs/**/[lL][oO][rR][aA][sS]/
+/docs/**/[vV][aA][eE]/
+/docs/**/[eE][mM][bB][eE][dD][dD][iI][nN][gG][sS]/
+/docs/**/[cC][oO][nN][tT][rR][oO][lL][nN][eE][tT]/
+/docs/**/[sS][tT][aA][bB][lL][eE]-[dD][iI][fF][fF][uU][sS][iI][oO][nN]*/
+/docs/**/*[cC][aA][cC][hH][eE]*/
+/docs/**/.[vV][eE][nN][vV]/
+/docs/**/[vV][eE][nN][vV]/
+/docs/**/[nN][oO][dD][eE]_[mM][oO][dD][uU][lL][eE][sS]/
+/docs/**/[aA][nN][dD][rR][oO][iI][dD]-[tT][oO][oO][lL][cC][hH][aA][iI][nN]/
+/docs/**/[uU][sS][eE][rR] [dD][aA][tT][aA]/
+/docs/**/[bB][rR][oO][wW][sS][eE][rR]-[pP][rR][oO][fF][iI][lL][eE]*/
+/docs/**/[eE][dD][gG][eE]-[pP][rR][oO][fF][iI][lL][eE]*/

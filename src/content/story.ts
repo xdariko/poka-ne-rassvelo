@@ -1,16 +1,25 @@
 import story from './before-v1/story.json'
 
-export type Choice = { label: string; next: SceneId }
+export type Choice = { label: string; next: SceneId; requires?: string }
 export type SceneId = string
+
+export type SceneObject = {
+  id: string
+  label: string
+  text: string
+  x: number
+  y: number
+}
 
 export type Scene = {
   date: string
   location: string
   tone: 'night' | 'black' | 'white'
   frame?: string
-  frameSequence?: { frame: string; duration: number }[]
+  objects?: SceneObject[]
+  task?: string
+  recall?: { after: string; text: string }
   title?: string
-  duration?: number
   inscription?: string
   cue?: boolean
   speaker?: string

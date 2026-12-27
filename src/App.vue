@@ -33,19 +33,21 @@
 
       <section v-else-if="screen === 'date'" key="date" class="novel__center novel__date-card">
         <h2 class="novel__date">День 31</h2>
+        <button class="button button--primary button--forward" @click="begin"><span class="button__label">Далее</span></button>
       </section>
 
-      <SceneReader v-else-if="screen === 'scene'" 
+      <SceneReader v-else-if="screen === 'scene'"
         key="scene"
-        ref="reader" 
+        ref="reader"
         class="novel__scene"
-        :class="{ 'novel__scene--opening': openingScene }" 
-        :scene="current" 
-        :frame="currentFrame"
+        :class="{ 'novel__scene--opening': openingScene }"
+        :scene="current"
+        :seen="seen"
+        @inspect="seen.add($event)"
         :censorship="settings.censorship"
-        @pause="overlay = 'pause'" 
-        @advance="advance" 
-        @choose="showScene" 
+        @pause="overlay = 'pause'"
+        @advance="advance"
+        @choose="showScene"
       />
 
       <section v-else key="ending" class="novel__center">
@@ -56,20 +58,20 @@
       </section>
     </Transition>
 
-    <GameOverlay v-if="overlay" 
-      :kind="overlay" 
+    <GameOverlay v-if="overlay"
+      :kind="overlay"
       :settings="settings"
-      :in-game="screen === 'scene'" 
-      @close="closeOverlay" 
+      :in-game="screen === 'scene'"
+      @close="closeOverlay"
       @menu="goToMenu"
-      @settings="overlay = 'settings'" 
-      @toggle="toggleSetting" 
+      @settings="overlay = 'settings'"
+      @toggle="toggleSetting"
     />
   </main>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
+import { computed, reactive, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
 import GameOverlay from './components/GameOverlay.vue'
 import SceneReader from './components/SceneReader.vue'
 import { firstScene, illustration, scenes, type SceneId, type Settings } from './content/story'
@@ -79,71 +81,54 @@ const overlay = shallowRef<'pause' | 'settings' | null>(null)
 const position = shallowRef<SceneId>(firstScene)
 const checkpoint = shallowRef<SceneId | null>(null)
 const settings = shallowRef<Settings>({ sound: true, effects: true, censorship: true })
-const current = computed(() => scenes[position.value])
-const frameIndex = shallowRef(0)
-const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
-const reducedMotion = shallowRef(motionPreference.matches)
-const sequenceFrame = computed(() => settings.value.effects && !reducedMotion.value ? current.value.frameSequence?.[frameIndex.value] : undefined)
-const currentFrame = computed(() => sequenceFrame.value?.frame ?? current.value.frame)
+// A playthrough remembers the passages reached and the objects deliberately examined.
+const seen = reactive(new Set<string>())
+const current = computed(() => {
+  const scene = scenes[position.value]
+  const text = scene.recall && seen.has(scene.recall.after) ? scene.recall.text : scene.text
+  const choices = scene.choices?.filter(choice => !choice.requires || seen.has(choice.requires))
+  return { ...scene, text, choices }
+})
 const reader = useTemplateRef('reader')
 const openingScene = shallowRef(false)
 const windowArt = illustration('window-fifth')
 const menuArt = windowArt ? { '--opening-art': `url(${JSON.stringify(windowArt)})` } : undefined
 
-watch(screen, (value, _previous, onCleanup) => {
-  if (value !== 'date') return
-  const timer = window.setTimeout(() => showScene(firstScene), 2200)
-  onCleanup(() => window.clearTimeout(timer))
-})
-
-watch([screen, position, overlay], ([activeScreen, _position, activeOverlay], _previous, onCleanup) => {
-  if (activeScreen !== 'scene' || activeOverlay || !current.value.duration) return
-  const timer = window.setTimeout(advance, current.value.duration)
-  onCleanup(() => window.clearTimeout(timer))
-})
-
-watch([screen, sequenceFrame, overlay], ([activeScreen, shot, activeOverlay], _previous, onCleanup) => {
-  if (activeScreen !== 'scene' || !shot || activeOverlay) return
-  const timer = window.setTimeout(() => { frameIndex.value += 1 }, shot.duration)
-  onCleanup(() => window.clearTimeout(timer))
-})
-
-watch(current, (scene) => {
+watch(current, scene => {
   const targets = scene.choices?.map(choice => choice.next) ?? (scene.next ? [scene.next] : [])
-  const frames = new Set<string>()
-  for (const fragment of [scene, ...targets.map(id => scenes[id])]) {
-    if (fragment.frame) frames.add(fragment.frame)
-    for (const shot of fragment.frameSequence ?? []) frames.add(shot.frame)
-  }
-  if (scene.frame) frames.delete(scene.frameSequence?.[0]?.frame ?? scene.frame)
-  for (const frame of frames) {
+  for (const frame of new Set(targets.map(id => scenes[id].frame))) {
+    if (frame === scene.frame) continue
     const url = illustration(frame)
     if (url) new Image().src = url
   }
 }, { immediate: true })
 
-onMounted(() => {
-  window.addEventListener('keydown', handleKeydown)
-  motionPreference.addEventListener('change', updateMotionPreference)
-})
-onUnmounted(() => {
-  window.removeEventListener('keydown', handleKeydown)
-  motionPreference.removeEventListener('change', updateMotionPreference)
-})
-
-function updateMotionPreference(event: MediaQueryListEvent) {
-  reducedMotion.value = event.matches
-}
+onMounted(() => window.addEventListener('keydown', handleKeydown))
+onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
 
 function handleKeydown(event: KeyboardEvent) {
   if (overlay.value || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
 
-  if (screen.value === 'scene' && current.value.choices) {
+  if (event.repeat && (event.key === ' ' || event.key === 'Enter')) {
+    event.preventDefault()
+    return
+  }
+  if (screen.value === 'date' && (event.key === ' ' || event.key === 'Enter')) {
+    event.preventDefault()
+    begin()
+    return
+  }
+  if (screen.value !== 'scene') return
+  if (event.key === 'Escape' && reader.value?.closeDetail()) {
+    event.preventDefault()
+    return
+  }
+  if (current.value.choices) {
     const key = event.key.toLowerCase()
     const target = event.target
     if ((key === 'enter' || key === ' ') && !(target instanceof HTMLElement && (target.isContentEditable || target.closest('button, input, select, textarea')))) {
       event.preventDefault()
-      if (!event.repeat) reader.value?.chooseSelected()
+      reader.value?.chooseSelected()
       return
     }
     const down = key === 'arrowdown' || key === 's' || event.code === 'KeyS'
@@ -155,20 +140,18 @@ function handleKeydown(event: KeyboardEvent) {
     return
   }
 
-  if (event.key !== ' ' || screen.value !== 'scene') return
+  if (event.key !== ' ' && event.key !== 'Enter') return
 
   const target = event.target
   if (target instanceof HTMLElement && (target.isContentEditable || target.closest('button, input, select, textarea'))) return
 
   event.preventDefault()
-  if (event.repeat) return
-
-  advance()
+  if (!reader.value?.closeDetail()) advance()
 }
 
 function showScene(next: SceneId) {
   openingScene.value = screen.value === 'date'
-  frameIndex.value = 0
+  seen.add(next)
   position.value = next
   checkpoint.value = next
   screen.value = 'scene'
@@ -178,11 +161,17 @@ function start() {
   screen.value = 'warning'
 }
 
+function begin() {
+  seen.clear()
+  showScene(firstScene)
+}
+
 function resume() {
   if (checkpoint.value) showScene(checkpoint.value)
 }
 
 function advance() {
+  if (current.value.task && current.value.objects?.some(item => !seen.has(item.id))) return
   if (current.value.next) {
     showScene(current.value.next)
   } else if (!current.value.choices) {

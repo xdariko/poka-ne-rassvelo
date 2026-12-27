@@ -12,7 +12,7 @@
   --scene-color: #000;
 }
 .reader[data-tone='white'] {
-  --scene-color: #c9c9c9;
+  --scene-color: #747474;
 }
 .novel--no-effects .reader[data-tone='white'] {
   --scene-color: #222426;

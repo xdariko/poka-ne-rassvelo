@@ -1,20 +1,25 @@
 <template>
-  <section class="reader" :data-tone="scene.tone" aria-label="Сцена">
+  <section class="reader" :class="{ 'reader--inspect': scene.objects }" :data-tone="scene.tone" aria-label="Сцена">
     <div class="reader__background" :class="{ 'reader__background--wide': frame && wideFrames.has(frame) }"
       :style="backgroundStyle" aria-hidden="true"></div>
     <h2 v-if="scene.title" class="reader__title">{{ scene.title }}</h2>
     <span v-if="scene.inscription" class="reader__inscription">{{ scene.inscription }}</span>
 
     <header class="reader__header">
-      <span class="reader__date">{{ scene.date }}</span>
+      <span class="reader__date">{{ scene.title ? '' : scene.date }}</span>
       <button class="button reader__pause" @click="$emit('pause')">
         <span class="button__label">Пауза</span>
       </button>
     </header>
 
-    <div class="reader__dialogue" :class="{ 'reader__dialogue--choice': scene.choices }">
+    <SceneInspection v-if="scene.objects && background" ref="inspection"
+      :key="scene.objects[0].id" :objects="scene.objects" :task="scene.task"
+      :seen="seen" :art="background" :text="text" :speaker="scene.speaker"
+      @inspect="emit('inspect', $event)" @advance="emit('advance')" />
+
+    <div v-else class="reader__dialogue" :class="{ 'reader__dialogue--choice': scene.choices }">
       <p v-if="scene.speaker" class="reader__speaker">{{ scene.speaker }}</p>
-      <div v-if="scene.text" class="reader__line" :class="{ 'reader__line--cue': scene.cue }" tabindex="0"
+      <div v-if="scene.text" :key="text" class="reader__line" :class="{ 'reader__line--cue': scene.cue }" tabindex="0"
         aria-live="polite">{{ text }}
       </div>
 
@@ -27,9 +32,9 @@
           <span class="button__label">{{ choice.label }}</span>
         </button>
       </div>
- 
+
       <button v-else class="button button--primary button--forward reader__next"
-        aria-keyshortcuts="Space" @click="$emit('advance')">
+        aria-keyshortcuts="Space Enter" @click="$emit('advance')">
         <span class="button__label">Далее</span>
       </button>
     </div>
@@ -39,10 +44,13 @@
 
 <script setup lang="ts">
 import { computed, shallowRef, useTemplateRef, watch } from 'vue'
+import SceneInspection from './SceneInspection.vue'
 import { illustration, type Scene, type SceneId } from '../content/story'
 
-const { scene, frame, censorship } = defineProps<{ scene: Scene; frame: string | undefined; censorship: boolean }>()
-const emit = defineEmits<{ advance: []; choose: [next: SceneId]; pause: [] }>()
+const { scene, seen, censorship } = defineProps<{ scene: Scene; seen: ReadonlySet<string>; censorship: boolean }>()
+const frame = computed(() => scene.frame)
+const inspection = useTemplateRef('inspection')
+const emit = defineEmits<{ inspect: [id: string]; advance: []; choose: [next: SceneId]; pause: [] }>()
 const choiceList = useTemplateRef('choiceList')
 const selectedChoice = shallowRef(0)
 watch(() => scene, () => { selectedChoice.value = 0 })
@@ -77,7 +85,7 @@ const wideFrames = new Set([
   'bus-cafe-window-table', 'ops-photos-window', 'ops-last-sunset', 'ops-dinner-before',
   'ops-fight-aftermath', 'ops-roma-blocks-door', 'ops-hall-tonya', 'komsomolskaya-entry',
 ])
-const background = computed(() => illustration(frame))
+const background = computed(() => illustration(frame.value))
 const backgroundStyle = computed(() => background.value ? { backgroundImage: `url(${JSON.stringify(background.value)})` } : undefined)
 const text = computed(() => censorship ? scene.text.replace(/блядь/giu, '*****') : scene.text)
 
@@ -100,5 +108,9 @@ function chooseSelected() {
   if (choice) emit('choose', choice.next)
 }
 
-defineExpose({ focusChoice, chooseSelected })
+function closeDetail() {
+  return inspection.value?.closeDetail() ?? false
+}
+
+defineExpose({ focusChoice, chooseSelected, closeDetail })
 </script>
