@@ -2,7 +2,7 @@
   <main class="novel" :class="{ 'novel--no-effects': !settings.effects }">
     <Transition name="screen-fade" mode="out-in">
       <section v-if="screen === 'menu'" key="menu" class="novel__opening" :style="menuArt" aria-labelledby="title">
-        <SceneSnow v-if="settings.effects && windowArt" frame="window-fifth" :paused="!!overlay" />
+        <SceneSnow v-if="settings.effects && windowArt" frame="window-fifth" :paused="!!overlay || !!journal" />
         <div class="novel__opening-content">
           <h1 id="title" class="novel__title">Пока не<br />рассвело</h1>
           <nav class="novel__menu" aria-label="Главное меню">
@@ -11,6 +11,9 @@
             </button>
             <button class="button button--row" :disabled="!checkpoint" @click="resume">
               <span class="button__label">Продолжить</span>
+            </button>
+            <button v-if="trail.length" class="button button--row" @click="journal = { page: 'tree' }">
+              <span class="button__label">Дневник</span>
             </button>
             <button class="button button--row" @click="overlay = 'settings'">
               <span class="button__label">Настройки</span>
@@ -43,6 +46,8 @@
         class="novel__scene"
         :class="{ 'novel__scene--opening': openingScene }"
         :scene="current"
+        :scene-id="position"
+        @lookup="journal = { page: 'glossary', entry: $event }"
         :seen="seen"
         @inspect="seen.add($event)"
         :censorship="settings.censorship"
@@ -50,11 +55,12 @@
         @advance="advance"
         @choose="showScene"
       >
-        <SceneSnow v-if="settings.effects && current.frame" :frame="current.frame" :paused="!!overlay" />
+        <SceneSnow v-if="settings.effects && current.frame" :frame="current.frame" :paused="!!overlay || !!journal" />
       </SceneReader>
 
       <section v-else key="ending" class="novel__center">
         <h2 class="novel__date">Конец первой части</h2>
+        <button class="button" @click="journal = { page: 'tree' }"><span class="button__label">Дерево сюжета</span></button>
         <button class="button button--primary button--forward" @click="goToMenu">
           <span class="button__label">В главное меню</span>
         </button>
@@ -69,19 +75,27 @@
       @menu="goToMenu"
       @settings="overlay = 'settings'"
       @toggle="toggleSetting"
+      @journal="journal = { page: $event }"
     />
+    <JournalDialog v-if="journal" :start="journal.page" :entry="journal.entry"
+      :seen="seen" :trail="trail" :censorship="settings.censorship" @close="journal = null" />
   </main>
 </template>
 
 <script setup lang="ts">
 import { computed, reactive, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
 import SceneSnow from './components/SceneSnow.vue'
+import JournalDialog from './components/JournalDialog.vue'
+import type { Entry } from './content/glossary'
 import GameOverlay from './components/GameOverlay.vue'
 import SceneReader from './components/SceneReader.vue'
 import { firstScene, illustration, scenes, type SceneId, type Settings } from './content/story'
 
 const screen = shallowRef<'menu' | 'warning' | 'date' | 'scene' | 'ending'>('menu')
 const overlay = shallowRef<'pause' | 'settings' | null>(null)
+const journal = shallowRef<{ page: 'glossary' | 'tree'; entry?: Entry } | null>(null)
+// Preserve actual transitions, including a failed deduction followed by a retry.
+const trail = reactive<SceneId[]>([])
 const position = shallowRef<SceneId>(firstScene)
 const checkpoint = shallowRef<SceneId | null>(null)
 const settings = shallowRef<Settings>({ sound: true, effects: true, censorship: true })
@@ -111,7 +125,7 @@ onMounted(() => window.addEventListener('keydown', handleKeydown))
 onUnmounted(() => window.removeEventListener('keydown', handleKeydown))
 
 function handleKeydown(event: KeyboardEvent) {
-  if (overlay.value || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
+  if (overlay.value || journal.value || event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return
 
   if (event.repeat && (event.key === ' ' || event.key === 'Enter')) {
     event.preventDefault()
@@ -155,6 +169,7 @@ function handleKeydown(event: KeyboardEvent) {
 
 function showScene(next: SceneId) {
   openingScene.value = screen.value === 'date'
+  if (trail.at(-1) !== next) trail.push(next)
   seen.add(next)
   position.value = next
   checkpoint.value = next
@@ -167,6 +182,7 @@ function start() {
 
 function begin() {
   seen.clear()
+  trail.length = 0
   showScene(firstScene)
 }
 

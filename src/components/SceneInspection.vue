@@ -21,7 +21,7 @@
   <div v-show="!hidden" class="reader__dialogue inspection__dialogue">
     <p v-if="speaker && !selected" class="reader__speaker">{{ speaker }}</p>
     <div aria-live="polite" aria-atomic="true">
-      <div :key="selected?.id" class="reader__line inspection__text" tabindex="0">{{ selected?.text ?? text }}</div>
+      <div :key="selected?.id" class="reader__line inspection__text" tabindex="0"><template v-if="selected">{{ selected.text }}</template><slot v-else name="line" /></div>
     </div>
     <button v-if="selected" class="button button--primary reader__next"
       aria-keyshortcuts="Escape" @click="closeDetail">
@@ -43,7 +43,6 @@ const { objects, seen } = defineProps<{
   seen: ReadonlySet<string>
   task?: string
   art: string
-  text: string
   speaker?: string
 }>()
 const emit = defineEmits<{ inspect: [id: string]; advance: [] }>()

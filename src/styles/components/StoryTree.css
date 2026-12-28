@@ -1,0 +1,225 @@
+.journal:has(.tree) {
+  width: min(86rem, 98vw);
+}
+.tree {
+  display: grid;
+  min-height: 0;
+  min-width: 0;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.tree__chapters {
+  display: flex;
+  padding-inline: .75rem;
+  background: var(--color-surface);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.tree__chapter {
+  flex: 1 0 auto;
+  color: var(--color-muted);
+  font-size: .88rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: .9rem 1rem;
+  outline-offset: -3px;
+}
+.tree__chapter[aria-current], .tree__chapter:hover {
+  background: rgb(255 255 255 / 6%);
+  color: var(--color-focus);
+}
+.tree__canvas {
+  position: relative;
+  min-width: 0;
+  overflow: auto;
+  cursor: grab;
+  user-select: none;
+  overscroll-behavior: contain;
+  outline-offset: -3px;
+  scrollbar-color: var(--color-rule) transparent;
+  background: radial-gradient(circle, rgb(255 255 255 / 10%) .8px, transparent 1px) center / 18px 18px,
+    radial-gradient(ellipse at center, #191c1e, transparent 80%);
+}
+.tree__canvas:active {
+  cursor: grabbing;
+}
+.tree__path, .tree__step {
+  display: flex;
+  align-items: center;
+}
+.tree__path {
+  list-style: none;
+  width: max-content;
+  margin: auto;
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
+  height: 100%;
+  min-height: 17rem;
+}
+.tree__step {
+  height: 100%;
+}
+.tree__connector {
+  display: flex;
+  align-items: center;
+  height: 1px;
+  min-width: 3.25rem;
+  background: var(--color-focus);
+}
+.tree__return {
+  padding: .5rem;
+  color: var(--color-focus);
+  background: var(--color-bg);
+  font-size: .8rem;
+}
+.tree__event {
+  background: var(--color-surface);
+  width: clamp(10rem, 17vw, 13rem);
+  color: var(--color-text);
+  border: 1px solid var(--color-rule);
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+.tree__event[aria-current], .tree__event:hover {
+  border-color: var(--color-focus);
+  box-shadow: 0 0 1.8rem rgb(238 213 172 / 12%);
+}
+.tree__event img, .tree__detail img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.tree__body {
+  display: block;
+  padding: .9rem;
+}
+.tree__name {
+  display: block;
+  margin-top: .35rem;
+  font: 400 1.26rem/1.18 var(--font-display);
+}
+.tree__fork {
+  display: grid;
+  height: min(92%, 24rem);
+  grid-template-columns: 3.25rem 12rem 3.25rem;
+  align-items: center;
+}
+.tree__lines {
+  grid-column: 1;
+  grid-row: 1 / -1;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--color-rule);
+}
+.tree__lines path {
+  vector-effect: non-scaling-stroke;
+}
+.tree__lines--back {
+  grid-column: 3;
+  transform: scaleX(-1);
+}
+.tree__lines .tree__line--taken {
+  stroke: var(--color-focus);
+}
+.tree__branch {
+  grid-column: 2;
+  padding: .8rem;
+  background: var(--color-bg);
+  border: 1px dashed var(--color-rule);
+  color: var(--color-disabled);
+  font-size: .93rem;
+  line-height: 1.35;
+}
+.tree__branch--taken {
+  border: 1px solid var(--color-focus);
+  color: var(--color-focus);
+  background: #23201c;
+}
+.tree__status {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: .76rem;
+}
+.tree__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding-block: .4rem;
+}
+.tree__controls .button[aria-label] {
+  font-size: 1.5rem;
+  justify-content: center;
+  min-width: 3rem;
+}
+.tree__controls .button:disabled {
+  opacity: .45;
+}
+.tree__detail {
+  padding: 0;
+  width: min(30rem, 92vw);
+  border: 1px solid var(--color-rule);
+  background: var(--color-surface);
+  color: var(--color-text);
+  overscroll-behavior: contain;
+}
+.tree__detail::backdrop {
+  background: rgb(0 0 0 / 80%);
+}
+.tree__copy {
+  padding: 1.25rem;
+  font-size: .98rem;
+  line-height: 1.5;
+}
+.tree__copy h3 {
+  font: 400 1.6rem/1.25 var(--font-display);
+  margin: 0;
+}
+.tree__reason {
+  color: var(--color-focus);
+}
+@media (max-height: 34rem) {
+  .tree__controls {
+    padding: 0;
+  }
+  .tree__chapter {
+    padding-block: .55rem;
+  }
+  .tree__path {
+    min-height: 11rem;
+  }
+  .tree__event img {
+    max-height: 4.5rem;
+  }
+  .tree__body {
+    padding: .5rem;
+  }
+  .tree__branch {
+    font-size: .82rem;
+    padding: .35rem .55rem;
+  }
+  .tree__status {
+    display: inline;
+    margin-right: .25rem;
+    font-weight: 600;
+  }
+  .tree__fork {
+    grid-template-columns: 2rem 15rem 2rem;
+  }
+}
+@media (max-height: 22rem) {
+  .tree__event img {
+    max-height: 3.25rem;
+  }
+  .tree__name {
+    font-size: 1.05rem;
+  }
+  .tree__branch {
+    padding-block: .2rem;
+  }
+  .tree__fork {
+    height: 100%;
+  }
+}
