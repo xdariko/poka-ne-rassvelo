@@ -2,6 +2,7 @@
   <main class="novel" :class="{ 'novel--no-effects': !settings.effects }">
     <Transition name="screen-fade" mode="out-in">
       <section v-if="screen === 'menu'" key="menu" class="novel__opening" :style="menuArt" aria-labelledby="title">
+        <WindowSnow v-if="settings.effects && windowArt" frame="window-fifth" :paused="!!overlay" />
         <div class="novel__opening-content">
           <h1 id="title" class="novel__title">Пока не<br />рассвело</h1>
           <nav class="novel__menu" aria-label="Главное меню">
@@ -48,7 +49,9 @@
         @pause="overlay = 'pause'"
         @advance="advance"
         @choose="showScene"
-      />
+      >
+        <WindowSnow v-if="settings.effects && current.frame" :frame="current.frame" :paused="!!overlay" />
+      </SceneReader>
 
       <section v-else key="ending" class="novel__center">
         <h2 class="novel__date">Конец первой части</h2>
@@ -72,6 +75,7 @@
 
 <script setup lang="ts">
 import { computed, reactive, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue'
+import WindowSnow from './components/WindowSnow.vue'
 import GameOverlay from './components/GameOverlay.vue'
 import SceneReader from './components/SceneReader.vue'
 import { firstScene, illustration, scenes, type SceneId, type Settings } from './content/story'

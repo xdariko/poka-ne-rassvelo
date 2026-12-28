@@ -26,25 +26,28 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--scene-color) center / cover no-repeat;
+  background: var(--scene-color) center / 0 no-repeat;
+}
+.reader__art {
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat;
+  background-image: inherit;
 }
 @media (max-aspect-ratio: 1/1) {
   .reader__background--wide {
     overflow: hidden;
-    background-size: 0;
   }
-  .reader__background--wide::before, .reader__background--wide::after {
+  .reader__background--wide::before {
     content: '';
     position: absolute;
     background-image: inherit;
     background-position: center;
     background-size: cover;
-  }
-  .reader__background--wide::before {
     inset: -10%;
     filter: blur(2rem) brightness(.48);
   }
-  .reader__background--wide::after {
+  .reader__background--wide .reader__art {
     inset: 38% 0 auto;
     transform: translateY(-50%);
     aspect-ratio: 16 / 10;

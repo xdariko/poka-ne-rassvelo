@@ -18,13 +18,23 @@
   grid-area: 1 / 1 / -1 / -1;
 }
 .novel__opening {
+  position: relative;
   --opening-shade: linear-gradient(90deg, rgb(12 14 15 / 97%), rgb(12 14 15 / 77%) 34%, rgb(12 14 15 / 16%) 72%);
   display: grid;
   align-content: end;
   padding: var(--screen-top) var(--screen-right) max(var(--screen-bottom), 8vh) var(--screen-left);
-  background: var(--opening-shade), var(--opening-art, none) center / cover no-repeat var(--color-bg);
+  background: var(--opening-art, none) center / cover no-repeat var(--color-bg);
+}
+.novel__opening::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--opening-shade);
 }
 .novel__opening-content {
+  position: relative;
+  z-index: 1;
   display: grid;
   gap: clamp(1.4rem, 5vh, 3rem);
   width: min(100%, 75rem);

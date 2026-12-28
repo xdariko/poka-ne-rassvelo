@@ -3,6 +3,7 @@
     @wheel="panWithWheel">
     <div class="inspection__canvas" @click="toggleDialogue">
       <img class="inspection__image" :src="art" alt="" draggable="false" />
+      <slot />
       <svg class="inspection__areas" viewBox="0 0 100 100" preserveAspectRatio="none">
         <g ref="areas">
           <polygon v-for="item in objects" :key="item.id" class="inspection__object"

@@ -1,7 +1,9 @@
 <template>
   <section class="reader" :class="{ 'reader--inspect': scene.objects }" :data-tone="scene.tone" aria-label="Сцена">
     <div v-if="!scene.objects || !background" class="reader__background" :class="{ 'reader__background--wide': frame && wideFrames.has(frame) }"
-      :style="backgroundStyle" aria-hidden="true"></div>
+      :style="backgroundStyle" aria-hidden="true">
+      <div class="reader__art"><slot v-if="background" /></div>
+    </div>
     <h2 v-if="scene.title" class="reader__title">{{ scene.title }}</h2>
     <span v-if="scene.inscription" class="reader__inscription">{{ scene.inscription }}</span>
 
@@ -15,7 +17,9 @@
     <SceneInspection v-if="scene.objects && background" ref="inspection"
       :key="scene.objects[0].id" :objects="scene.objects" :task="scene.task"
       :seen="seen" :art="background" :text="text" :speaker="scene.speaker"
-      @inspect="emit('inspect', $event)" @advance="emit('advance')" />
+      @inspect="emit('inspect', $event)" @advance="emit('advance')">
+      <slot />
+    </SceneInspection>
 
     <div v-else class="reader__dialogue" :class="{ 'reader__dialogue--choice': scene.choices }">
       <p v-if="scene.speaker" class="reader__speaker">{{ scene.speaker }}</p>
