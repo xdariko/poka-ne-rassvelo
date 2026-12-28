@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import { readFileSync, readdirSync } from 'node:fs'
 import { basename } from 'node:path'
 import { annotate, glossary } from './src/content/glossary.ts'
+import { buildTree } from './src/content/storyTree.ts'
 
 const { start, scenes } = JSON.parse(readFileSync(new URL('./src/content/before-v1/story.json', import.meta.url)))
 const entries = Object.entries(scenes)
@@ -103,4 +104,44 @@ test('glossary links preserve the original line and refer to existing scenes', (
     }
   }
   assert.deepEqual(annotate('Глеб', start), [{ text: 'Глеб' }])
+})
+
+test('the tree only shows inspected objects, unlocked choices and witnessed consequences', () => {
+  for (const [id, scene] of entries) {
+    const node = seen => buildTree([id], seen, scenes)[0].nodes[0]
+    const before = node(new Set())
+    if (scene.objects) {
+      assert.deepEqual(before.objects, [])
+      assert.deepEqual(node(new Set([scene.objects[0].id])).objects, [scene.objects[0]])
+    }
+    if (scene.recall) {
+      assert.equal(before.text, scene.text)
+      assert.equal(before.reason, undefined)
+      const later = node(new Set([scene.recall.after]))
+      assert.equal(later.text, scene.recall.text)
+      assert(later.reason, id)
+    }
+    for (const [i, choice] of (scene.choices ?? []).entries()) {
+      assert.equal(before.choices[i].label, choice.requires ? undefined : choice.label)
+      assert.equal(before.choices[i].selected, false)
+      const seen = new Set([id, choice.next, choice.requires])
+      const [decision, result] = buildTree([id, choice.next], seen, scenes)[0].nodes
+      assert.deepEqual(decision.choices.filter(item => item.selected), [{ label: choice.label, selected: true }])
+      assert(result.response && result.current)
+    }
+  }
+})
+
+test('the tree retains both attempts after a retry and one selected option at a merge', () => {
+  const trail = [
+    'chapter-03-023', 'chapter-03-report', 'chapter-03-door',
+    'chapter-03-023', 'chapter-03-report', 'chapter-03-024',
+    'chapter-04-012', 'chapter-04-note', 'chapter-04-note-answer', 'chapter-04-013',
+  ]
+  const seen = new Set([...trail, ...scenes['chapter-03-023'].objects.map(item => item.id)])
+  const [third, fourth] = buildTree(trail, seen, scenes)
+  assert.deepEqual(third.nodes.filter(node => node.retry).map(node => node.id), ['chapter-03-door'])
+  assert.deepEqual(third.nodes.filter(node => node.choices).map(node => node.choices.findIndex(c => c.selected)), [0, 1])
+  assert.deepEqual(fourth.nodes[0].choices.map(c => c.selected), [false, false, true])
+  assert.equal(fourth.nodes.at(-1).id, 'chapter-04-013')
 })
