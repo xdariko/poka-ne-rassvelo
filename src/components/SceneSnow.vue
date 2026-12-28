@@ -1,15 +1,17 @@
 <template>
-  <canvas v-if="panes && !reducedMotion" ref="canvas" class="window-snow"
+  <canvas v-if="path && !reducedMotion" ref="canvas" class="scene-snow"
     width="1440" height="810" aria-hidden="true" />
 </template>
 
 <script setup lang="ts">
 import { computed, onUnmounted, shallowRef, useTemplateRef, watchPostEffect } from 'vue'
+import { outdoorSnow } from '../content/outdoorSnow'
 import { windowPanes } from '../content/windowPanes'
 
 const { frame, paused } = defineProps<{ frame: string; paused: boolean }>()
 const canvas = useTemplateRef('canvas')
-const panes = computed(() => windowPanes[frame])
+const outdoor = computed(() => outdoorSnow[frame])
+const path = computed(() => outdoor.value?.mask ?? windowPanes[frame])
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
 const reducedMotion = shallowRef(motion.matches)
 function updateMotion() {
@@ -26,6 +28,7 @@ function createSnow() {
       x: Math.random() * 480,
       y: Math.random() * 270,
       radius: .26 + depth * .59,
+      drift: .8 + Math.random() * .4,
       speed: 13 + depth * 32 + Math.random() * 8,
       phase: Math.random() * 2 * Math.PI,
       opacity: .31 + depth * .34 + Math.random() * .24,
@@ -33,8 +36,8 @@ function createSnow() {
   })
 }
 
-// Reject flakes far from the glass before drawing. The full path still clips every edge.
-function prepareGlass(path: Path2D) {
+// Reject flakes outside the mask before drawing. The full path still clips every edge.
+function prepareMask(path: Path2D) {
   const grid = document.createElement('canvas')
   grid.width = 121
   grid.height = 68
@@ -55,18 +58,37 @@ function prepareGlass(path: Path2D) {
   }
 }
 
+// A soft edge keeps wind-blown flakes from looking like white lines across the artwork.
+function createFlake() {
+  const sprite = document.createElement('canvas')
+  sprite.width = sprite.height = 24
+  const ctx = sprite.getContext('2d')
+  if (!ctx) return
+  const gradient = ctx.createRadialGradient(12, 12, 0, 12, 12, 12)
+  gradient.addColorStop(0, '#fff')
+  gradient.addColorStop(.35, '#fffc')
+  gradient.addColorStop(1, '#fff0')
+  ctx.fillStyle = gradient
+  ctx.fillRect(0, 0, 24, 24)
+  return sprite
+}
+
 let flakes: ReturnType<typeof createSnow> | undefined
 let elapsed = 0
 
 watchPostEffect(onCleanup => {
   const ctx = canvas.value?.getContext('2d')
-  if (!ctx || !panes.value || paused) return
+  if (!ctx || !path.value || paused) return
 
-  const mask = new Path2D(panes.value)
-  const glass = prepareGlass(mask)
-  if (!glass) return
+  const mask = new Path2D(path.value)
+  const outside = outdoor.value
+  const coverage = prepareMask(mask)
+  if (!coverage) return
+  const sprite = outside ? createFlake() : undefined
+  const scale = outside ? 1 : coverage.scale
+  const breeze = outside?.wind ?? -.22
   flakes ??= createSnow()
-  const snow = flakes
+  const snow = outside ? flakes.slice(0, outside.count) : flakes
   let previous = 0
   let request = 0
   const draw = (now: number) => {
@@ -75,22 +97,39 @@ watchPostEffect(onCleanup => {
     // A background tab can resume after minutes without a single animation frame.
     const delta = previous ? Math.min((now - previous) / 1000, .08) : 0
     previous = now
-    const step = delta * glass.scale
+    const step = delta * scale
     elapsed += step
-    const wind = -.22 + .12 * Math.sin(elapsed * .7)
+    const wind = breeze + Math.sin(elapsed * .7) * (.1 + Math.abs(breeze) * .15)
+    const gust = Math.abs(wind)
     ctx.clearRect(0, 0, 480, 270)
     ctx.save()
     ctx.clip(mask)
     for (const flake of snow) {
       const sway = Math.sin(elapsed * 1.6 + flake.phase)
-      flake.x = (flake.x + step * (wind * flake.speed + sway * 5) + 482) % 482
+      const drift = outside ? wind * flake.drift + sway * .16 : wind
+      flake.x = (flake.x + step * (drift * flake.speed + sway * 5) + 482) % 482
       flake.y = (flake.y + step * flake.speed) % 272
-      if (!glass.visible(flake.x, flake.y)) continue
-      const radius = flake.radius * glass.scale
-      ctx.globalAlpha = flake.opacity
-      ctx.beginPath()
-      ctx.ellipse(flake.x - 1, flake.y - 1, radius, radius * 1.35, -wind, 0, 2 * Math.PI)
-      ctx.fill()
+      if (!coverage.visible(flake.x, flake.y)) continue
+      const radius = flake.radius * scale
+      const x = flake.x - 1
+      const y = flake.y - 1
+      if (sprite) {
+        // Align the streak with this flake's velocity. Fast nearby flakes leave longer trails.
+        const tilt = drift + sway * 5 / flake.speed
+        const length = radius * (1.7 + gust * flake.speed / 34)
+        const width = radius * 1.35
+        ctx.globalAlpha = flake.opacity * (.91 - gust * .1)
+        ctx.save()
+        ctx.translate(x, y)
+        ctx.rotate(Math.atan(-tilt))
+        ctx.drawImage(sprite, -width, -length, 2 * width, 2 * length)
+        ctx.restore()
+      } else {
+        ctx.globalAlpha = flake.opacity
+        ctx.beginPath()
+        ctx.ellipse(x, y, radius, radius * 1.35, -wind, 0, 2 * Math.PI)
+        ctx.fill()
+      }
     }
     ctx.restore()
   }
