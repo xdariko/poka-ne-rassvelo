@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { readFileSync, readdirSync } from 'node:fs'
 import { basename } from 'node:path'
+import { annotate, glossary } from './src/content/glossary.ts'
 
 const { start, scenes } = JSON.parse(readFileSync(new URL('./src/content/before-v1/story.json', import.meta.url)))
 const entries = Object.entries(scenes)
@@ -84,4 +85,22 @@ test('observations and later reactions refer to reachable, distinct IDs', () => 
       assert.equal(found.size, 2, id + ' / ' + condition)
     }
   }
+})
+
+test('glossary links preserve the original line and refer to existing scenes', () => {
+  assert.equal(new Set(glossary.map(item => item.name)).size, glossary.length)
+  for (const item of glossary) {
+    const scene = scenes[item.scene]
+    assert(scene, item.name)
+    if (item.portrait) assert(scenes[item.portrait]?.frame, item.name)
+    for (const note of item.updates ?? []) assert(scenes[note.after], item.name)
+    if (item.match) {
+      const parts = annotate(scene.text, item.scene)
+      assert.equal(parts.find(part => part.entry === item)?.text, item.match)
+      assert.equal(parts.map(part => part.text).join(''), scene.text)
+    } else {
+      assert(scene.title || scene.speaker === item.character, item.name)
+    }
+  }
+  assert.deepEqual(annotate('Глеб', start), [{ text: 'Глеб' }])
 })
