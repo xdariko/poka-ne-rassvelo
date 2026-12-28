@@ -7,8 +7,7 @@ export type SceneObject = {
   id: string
   label: string
   text: string
-  x: number
-  y: number
+  outline: string
 }
 
 export type Scene = {

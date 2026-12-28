@@ -1,6 +1,6 @@
 <template>
   <section class="reader" :class="{ 'reader--inspect': scene.objects }" :data-tone="scene.tone" aria-label="Сцена">
-    <div class="reader__background" :class="{ 'reader__background--wide': frame && wideFrames.has(frame) }"
+    <div v-if="!scene.objects || !background" class="reader__background" :class="{ 'reader__background--wide': frame && wideFrames.has(frame) }"
       :style="backgroundStyle" aria-hidden="true"></div>
     <h2 v-if="scene.title" class="reader__title">{{ scene.title }}</h2>
     <span v-if="scene.inscription" class="reader__inscription">{{ scene.inscription }}</span>

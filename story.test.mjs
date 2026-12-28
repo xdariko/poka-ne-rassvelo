@@ -39,12 +39,27 @@ test('all scenes are reachable and have a route out, including retry loops', () 
   assert.deepEqual(canFinish, reachable)
 })
 
+test('inspection outlines enclose an area within the illustration', () => {
+  for (const [, scene] of entries) {
+    for (const { id, outline } of scene.objects ?? []) {
+      const points = outline.split(' ').map(pair => pair.split(',').map(Number))
+      assert(points.length >= 3, id)
+      let area = 0
+      for (const [index, point] of points.entries()) {
+        assert(point.length === 2 && point.every(n => n >= 0 && n <= 100), id)
+        const [x, y] = points.at(index - 1)
+        area += x * point[1] - y * point[0]
+      }
+      assert(Math.abs(area) > 0, id)
+    }
+  }
+})
+
 test('observations and later reactions refer to reachable, distinct IDs', () => {
   const ids = new Set(Object.keys(scenes))
   for (const [, scene] of entries) {
     for (const item of scene.objects ?? []) {
       assert(item.id && item.text.trim() && item.label.trim() && !ids.has(item.id), item.id)
-      assert([item.x, item.y].every(n => Number.isFinite(n) && n > 0 && n < 100), item.id)
       ids.add(item.id)
     }
   }
