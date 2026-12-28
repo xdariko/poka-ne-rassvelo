@@ -31,10 +31,13 @@
 .reader__art {
   position: absolute;
   inset: 0;
-  background: center / cover no-repeat;
+  background: var(--art-position, center) / cover no-repeat;
   background-image: inherit;
 }
 @media (max-aspect-ratio: 1/1) {
+  .reader__art--phone {
+    --art-position: 62% center;
+  }
   .reader__background--wide {
     overflow: hidden;
   }

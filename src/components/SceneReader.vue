@@ -2,7 +2,9 @@
   <section class="reader" :class="{ 'reader--inspect': scene.objects }" :data-tone="scene.tone" aria-label="Сцена">
     <div v-if="!scene.objects || !background" class="reader__background" :class="{ 'reader__background--wide': frame && wideFrames.has(frame) }"
       :style="backgroundStyle" aria-hidden="true">
-      <div class="reader__art"><slot v-if="background" /></div>
+      <div class="reader__art" :class="{ 'reader__art--phone': frame === 'komsomolskaya-phone' || frame === 'komsomolskaya-phone-nine' }">
+        <slot v-if="background" />
+      </div>
     </div>
     <h2 v-if="scene.title" class="reader__title">{{ scene.title }}</h2>
     <span v-if="scene.inscription" class="reader__inscription">{{ scene.inscription }}</span>
@@ -91,6 +93,9 @@ const wideFrames = new Set([
   'canteen-tonya-aside', 'canteen-roma-listens', 'canteen-roma-turn', 'canteen-overfilled-cup',
   'canteen-spill', 'canteen-potatoes', 'birthday-arrival', 'birthday-cake', 'birthday-guests',
   'birthday-clink', 'birthday-corner', 'birthday-stepanych',
+  'home-window-snowflake', 'garages-pipe-day', 'garages-roma', 'garages-pipe-leaving',
+  'vetrov-gate-tracks', 'vetrov-photo-wide', 'vetrov-photo-crops',
+  'komsomolskaya-yard-night', 'mikhailych-taiga-walk', 'komsomolskaya-upper-windows',
   'bus-cafe-window-table', 'ops-photos-window', 'ops-last-sunset', 'ops-dinner-before',
   'ops-fight-aftermath', 'ops-roma-blocks-door', 'ops-hall-tonya', 'komsomolskaya-entry',
 ])
