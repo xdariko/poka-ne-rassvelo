@@ -34,6 +34,7 @@ export const outdoorSnow: Partial<Record<string, OutdoorSnow>> = {
   'vetrov-gate-tracks': tracks,
   'garages-pipe-leaving': { ...garages, wind: .7 },
 
+  'bus-station-exterior': { mask: full, wind: -.22, count: 260 },
   'komsomolskaya-yard-night': yard,
   'mikhailych-taiga-walk': yard,
   'komsomolskaya-phone': glance,

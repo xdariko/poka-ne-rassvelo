@@ -107,7 +107,9 @@ const wideFrames = new Set([
   'home-window-snowflake', 'garages-pipe-day', 'garages-roma', 'garages-roma-calm', 'garages-pipe-leaving',
   'vetrov-gate-tracks', 'vetrov-photo-wide', 'vetrov-photo-crops',
   'komsomolskaya-yard-night', 'mikhailych-taiga-walk', 'komsomolskaya-upper-windows',
-  'bus-cafe-window-table', 'ops-photos-window', 'ops-last-sunset', 'ops-dinner-before',
+  'bus-station-exterior', 'cafe-empty', 'bus-cafe-spill', 'bus-cafe-table-edge', 'bus-cafe-window-table',
+  'bus-cafe-customer', 'bus-cafe-wrap', 'lida-glance', 'bus-cafe-lean', 'bus-cafe-exit',
+  'investigation-evening', 'investigation-briefcase', 'ops-photos-window', 'ops-last-sunset', 'ops-dinner-before',
   'ops-fight-aftermath', 'ops-roma-blocks-door', 'ops-hall-tonya', 'komsomolskaya-entry',
 ])
 const background = computed(() => illustration(frame.value))

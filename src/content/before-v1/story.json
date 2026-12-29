@@ -2382,7 +2382,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Рома кладёт рядом вчерашний снимок, поворачивает его и придерживает у самого угла.",
       "tone": "night",
-      "frame": "ops-photos-window",
+      "frame": "vetrov-photos-compared",
       "next": "chapter-06-004"
     },
     "chapter-06-004": {
@@ -2422,7 +2422,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "А с другого края?",
       "tone": "night",
-      "frame": "vetrov-photos-compared",
+      "frame": "gleb-photos-window",
       "speaker": "Глеб",
       "next": "chapter-06-007"
     },
@@ -2456,7 +2456,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Оставь отдельно. С подписью, где сняли.",
       "tone": "night",
-      "frame": "investigation-roma",
+      "frame": "gleb-photos-window",
       "speaker": "Глеб",
       "next": "chapter-06-011"
     },
@@ -2503,7 +2503,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Да?",
       "tone": "night",
-      "frame": "gleb-desk-phone",
+      "frame": "lida-phone",
       "speaker": "Голос в трубке",
       "next": "chapter-06-015"
     },
@@ -2512,7 +2512,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Лидию Соколову можно?",
       "tone": "night",
-      "frame": "gleb-desk-phone",
+      "frame": "gleb-desk-answer",
       "speaker": "Глеб",
       "next": "chapter-06-016"
     },
@@ -2521,7 +2521,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Это я.",
       "tone": "night",
-      "frame": "gleb-desk-phone",
+      "frame": "lida-phone",
       "speaker": "Лида",
       "next": "chapter-06-017"
     },
@@ -2530,7 +2530,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Он представляется. На другом конце коротко звякает посуда.",
       "tone": "night",
-      "frame": "investigation-office",
+      "frame": "gleb-desk-answer",
       "next": "chapter-06-018"
     },
     "chapter-06-018": {
@@ -2538,7 +2538,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Я по Дмитрию Ветрову. У вас будет десять минут?",
       "tone": "night",
-      "frame": "gleb-desk-phone",
+      "frame": "gleb-desk-answer",
       "speaker": "Глеб",
       "next": "chapter-06-019"
     },
@@ -2547,7 +2547,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Там уже всё сказали.",
       "tone": "night",
-      "frame": "gleb-desk-phone",
+      "frame": "lida-phone",
       "speaker": "Лида",
       "next": "chapter-06-020"
     },
@@ -2556,7 +2556,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Мне бы услышать, что скажете вы.",
       "tone": "night",
-      "frame": "gleb-desk-phone",
+      "frame": "gleb-desk-answer",
       "speaker": "Глеб",
       "next": "chapter-06-021"
     },
@@ -2565,7 +2565,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Глеб кладёт карандаш. В трубке кто-то просит дать сдачу мелочью. Лида, похоже, прикрывает микрофон. Несколько секунд слышно только шорох.",
       "tone": "night",
-      "frame": "investigation-office",
+      "frame": "gleb-pencil-down",
       "next": "chapter-06-022"
     },
     "chapter-06-022": {
@@ -2573,7 +2573,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Если будете на автовокзале, приходите за кофе. После двух. Я до вечера здесь.",
       "tone": "night",
-      "frame": "gleb-desk-phone",
+      "frame": "lida-phone",
       "speaker": "Лида",
       "next": "chapter-06-023"
     },
@@ -2582,7 +2582,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Лида отключается. За стеклом водитель во дворе скребёт лобовое карточкой. Успевает расчистить прямоугольник, и на него тут же налипает снег. Глеб записывает рядом с номером «после двух».",
       "tone": "night",
-      "frame": "investigation-office",
+      "frame": "gleb-cafe-note",
       "next": "chapter-06-024"
     },
     "chapter-06-024": {
@@ -2599,7 +2599,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Двое у стойки, один с ежедневником, другой просит отойти. К вечеру даже водители на рейсе будут знать, что за Лидой приходили из полиции.",
       "tone": "night",
-      "frame": "investigation-office",
+      "frame": "investigation-roma",
       "next": "chapter-06-026"
     },
     "chapter-06-026": {
@@ -2607,7 +2607,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Пока один. Снимки убери в мой ящик.",
       "tone": "night",
-      "frame": "investigation-roma",
+      "frame": "investigation-gleb",
       "speaker": "Глеб",
       "next": "chapter-06-027"
     },
@@ -2624,7 +2624,7 @@
       "location": "Кабинет оперов. Утро",
       "text": "Чуть вверх тяни.",
       "tone": "night",
-      "frame": "investigation-drawer",
+      "frame": "investigation-gleb",
       "speaker": "Глеб",
       "next": "chapter-06-029"
     },
@@ -2634,6 +2634,14 @@
       "text": "За спиной дерево скребёт по дереву. Получилось. Теперь ящик в отделе умеют открывать двое.",
       "tone": "night",
       "frame": "investigation-drawer",
+      "next": "chapter-06-030"
+    },
+    "chapter-06-030": {
+      "date": "До полярной ночи: 3",
+      "location": "Автовокзал. После двух",
+      "text": "Автовокзал. После двух.",
+      "tone": "night",
+      "frame": "bus-station-exterior",
       "next": "chapter-06-031"
     },
     "chapter-06-031": {
@@ -2649,7 +2657,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Женщина в фартуке за стойкой пересчитывает мелочь. Глеб просит чёрный кофе. Она поворачивает чашку сколом от него.",
       "tone": "night",
-      "frame": "bus-cafe-counter",
+      "frame": "bus-cafe-turn-cup",
       "next": "chapter-06-032"
     },
     "chapter-06-032": {
@@ -2657,7 +2665,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Лидия?",
       "tone": "night",
-      "frame": "bus-cafe-counter",
+      "frame": "bus-cafe-gleb-order",
       "speaker": "Глеб",
       "next": "chapter-06-033"
     },
@@ -2666,7 +2674,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "По голосу она его узнаёт. Пальцы ещё секунду держат блюдце.",
       "tone": "night",
-      "frame": "bus-cafe-counter",
+      "frame": "bus-cafe-saucer",
       "next": "chapter-06-034"
     },
     "chapter-06-034": {
@@ -2683,7 +2691,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "У окна он садится лицом к выходу и задевает ножку коленом. Кофе течёт в блюдце. Лида возвращается с салфеткой и придерживает стол, пока он вытирает лужицу. Садится боком, так видна стойка.",
       "tone": "night",
-      "frame": "bus-cafe-window-table",
+      "frame": "bus-cafe-spill",
       "next": "chapter-06-036"
     },
     "chapter-06-036": {
@@ -2700,7 +2708,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "У нас в отделе и так считают, что раз пил, то больше спрашивать нечего.",
       "tone": "night",
-      "frame": "lida-dialogue",
+      "frame": "bus-cafe-gleb",
       "speaker": "Глеб",
       "next": "chapter-06-038"
     },
@@ -2709,7 +2717,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "У Лиды рука снова на краю стола. Одного движения хватит, чтобы встать и уйти к кассе. Глеб отодвигает чашку. Привык так говорить в отделе: все должны сразу понять, над кем он издевается. Лида услышала своё.",
       "tone": "night",
-      "frame": "bus-cafe-window-table",
+      "frame": "bus-cafe-table-edge",
       "choices": [
         {
           "label": "Извиниться и спросить про гараж",
@@ -2731,7 +2739,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Извините. Он собирался вечером к гаражу?",
       "tone": "night",
-      "frame": "lida-dialogue",
+      "frame": "bus-cafe-gleb-apology",
       "speaker": "Глеб",
       "next": "chapter-06-040"
     },
@@ -2740,7 +2748,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Он собирался ко мне. Я с работы принесла две порции на ужин. Ждала его весь вечер. Так и не дождалась.",
       "tone": "night",
-      "frame": "lida-dialogue",
+      "frame": "lida-memory",
       "speaker": "Лида",
       "next": "chapter-06-041"
     },
@@ -2761,7 +2769,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Я ему звонила. Раз пять. А потом телефон выключился. Подумала, что опять сел. У него ещё с лета батарея плохо держала.",
       "tone": "night",
-      "frame": "lida-dialogue",
+      "frame": "lida-memory",
       "speaker": "Лида",
       "next": "chapter-06-043"
     },
@@ -2778,7 +2786,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Пока она заворачивает пирожок, Глеб видит, как у автобуса поднимается крышка багажного отсека. Мужчина подхватывает сумку, уходит. Лида вытирает след от мокрых монет, потом возвращается со стаканом воды.",
       "tone": "night",
-      "frame": "bus-cafe-customer",
+      "frame": "bus-cafe-wrap",
       "next": "chapter-06-044"
     },
     "chapter-06-044": {
@@ -2786,7 +2794,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Кто-нибудь звонил ему при вас? Заходил?",
       "tone": "night",
-      "frame": "lida-dialogue",
+      "frame": "bus-cafe-gleb-apology",
       "speaker": "Глеб",
       "next": "chapter-06-045"
     },
@@ -2803,7 +2811,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "В ту ночь приходили.",
       "tone": "night",
-      "frame": "lida-dialogue",
+      "frame": "lida-whisper",
       "speaker": "Лида",
       "next": "chapter-06-047"
     },
@@ -2812,7 +2820,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Глеб наклоняется, и стол снова качается. Лида бросает взгляд на соседний столик. Там только две пустые чашки, но следующую фразу она произносит ещё тише.",
       "tone": "night",
-      "frame": "bus-cafe-window-table",
+      "frame": "lida-glance",
       "next": "chapter-06-048"
     },
     "chapter-06-048": {
@@ -2820,7 +2828,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Я знаю, кто. Здесь не буду.",
       "tone": "night",
-      "frame": "lida-dialogue",
+      "frame": "lida-whisper",
       "speaker": "Лида",
       "next": "chapter-06-049"
     },
@@ -2829,7 +2837,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Глебу уже хочется спросить, кто. От кассы видно, как близко они сидят, с улицы тоже. Если спросить сейчас, Лиде придётся опять сказать «здесь не буду».",
       "tone": "night",
-      "frame": "bus-cafe-window-table",
+      "frame": "bus-cafe-lean",
       "next": "chapter-06-050"
     },
     "chapter-06-050": {
@@ -2837,7 +2845,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Где вам удобно?",
       "tone": "night",
-      "frame": "lida-dialogue",
+      "frame": "bus-cafe-gleb-apology",
       "speaker": "Глеб",
       "next": "chapter-06-051"
     },
@@ -2854,7 +2862,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Послезавтра, в пятницу. В девять вечера. У меня, на Комсомольской.",
       "tone": "night",
-      "frame": "lida-dialogue",
+      "frame": "lida-meeting",
       "speaker": "Лида",
       "next": "chapter-06-053"
     },
@@ -2863,7 +2871,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Номер квартиры она повторяет. Пятый этаж. Через двор от Глебова дома. По утрам он смотрит туда, пока курит. Теперь будет знать, с какого этажа начинать, если вздумает отыскать её окно.",
       "tone": "night",
-      "frame": "bus-cafe-window-table",
+      "frame": "bus-cafe-lean",
       "next": "chapter-06-054"
     },
     "chapter-06-054": {
@@ -2871,7 +2879,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Ровно в девять, ладно? Если меня не будет, не стойте на площадке.",
       "tone": "night",
-      "frame": "lida-dialogue",
+      "frame": "lida-meeting",
       "speaker": "Лида",
       "next": "chapter-06-055"
     },
@@ -2888,7 +2896,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Если передумаете насчёт места, позвоните. Хоть за пять минут.",
       "tone": "night",
-      "frame": "lida-dialogue",
+      "frame": "bus-cafe-gleb-apology",
       "speaker": "Глеб",
       "next": "chapter-06-057"
     },
@@ -2897,7 +2905,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Лида накрывает визитку ладонью и забирает вместе с блюдцем.",
       "tone": "night",
-      "frame": "lida-business-card",
+      "frame": "lida-take-card",
       "next": "chapter-06-057-2"
     },
     "chapter-06-057-2": {
@@ -2905,7 +2913,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "У кассы женщина в пуховом платке. Поздоровавшись с ней, Лида снова говорит на весь зал. У двери Глеб задерживается на время объявления о посадке. Потом Лида отвечает женщине, что пирожки сегодняшние, и он выходит.",
       "tone": "night",
-      "frame": "cafe-empty",
+      "frame": "bus-cafe-exit",
       "next": "chapter-06-059"
     },
     "chapter-06-059": {
@@ -2913,7 +2921,7 @@
       "location": "Кабинет оперов. Вечер",
       "text": "В отделе горит лампа над Глебовым столом.",
       "tone": "night",
-      "frame": "previous-office-evening",
+      "frame": "investigation-evening",
       "next": "chapter-06-059-2"
     },
     "chapter-06-059-2": {
@@ -2921,7 +2929,7 @@
       "location": "Кабинет оперов. Вечер",
       "text": "Рома в куртке. Портфель раскрыт, а подписанный конверт лежит под лампой. Можно было давно убрать и уйти. Стул развёрнут к двери.",
       "tone": "night",
-      "frame": "ops-office-evening",
+      "frame": "investigation-briefcase",
       "next": "chapter-06-060"
     },
     "chapter-06-060": {
@@ -2938,7 +2946,7 @@
       "location": "Кабинет оперов. Вечер",
       "text": "Глеб лезет в карман за телефоном, цепляет пальцем чек за кофе. Рома мог бы спросить, что сказала Лида.",
       "tone": "night",
-      "frame": "ops-office-evening",
+      "frame": "investigation-receipt",
       "next": "chapter-06-062"
     },
     "chapter-06-062": {
@@ -2946,7 +2954,7 @@
       "location": "Кабинет оперов. Вечер",
       "text": "Да. Лида знает, кто приходил к Ветрову. Скажет у себя дома, в пятницу в девять.",
       "tone": "night",
-      "frame": "ops-office-evening",
+      "frame": "investigation-gleb-night",
       "speaker": "Глеб",
       "next": "chapter-06-063"
     },
@@ -2980,7 +2988,7 @@
       "location": "Кабинет оперов. Вечер",
       "text": "Ладно.",
       "tone": "night",
-      "frame": "ops-office-evening",
+      "frame": "investigation-gleb-night",
       "speaker": "Глеб",
       "next": "chapter-06-067"
     },
@@ -2989,7 +2997,7 @@
       "location": "Кабинет оперов. Вечер",
       "text": "Завтра после работы съездим к гаражу Ветрова. Посмотрим, кто там бывает по вечерам.",
       "tone": "night",
-      "frame": "ops-office-evening",
+      "frame": "investigation-gleb-night",
       "speaker": "Глеб",
       "next": "chapter-06-068"
     },
@@ -3053,7 +3061,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Извините. А куда Дима собирался в тот вечер?",
       "tone": "night",
-      "frame": "bus-cafe-window-table",
+      "frame": "bus-cafe-gleb-apology",
       "speaker": "Глеб",
       "next": "chapter-06-040"
     },
@@ -3062,7 +3070,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Простите. Вы с Димой днём по полминуты говорили. О чём успевали?",
       "tone": "night",
-      "frame": "bus-cafe-window-table",
+      "frame": "bus-cafe-gleb-apology",
       "speaker": "Глеб",
       "next": "chapter-06-bread"
     },
@@ -3071,7 +3079,7 @@
       "location": "Кафе на автовокзале. После двух",
       "text": "Спросит, хлеб брать или я взяла. Иногда просто скажет, во сколько придёт.",
       "tone": "night",
-      "frame": "bus-cafe-window-table",
+      "frame": "lida-memory",
       "speaker": "Лида",
       "next": "chapter-06-040"
     },
