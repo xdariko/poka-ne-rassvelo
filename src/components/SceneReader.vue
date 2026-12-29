@@ -1,7 +1,11 @@
 <template>
   <section class="reader" :class="{ 'reader--inspect': scene.objects }" :data-tone="scene.tone" aria-label="Сцена">
-    <div class="reader__background" :class="{ 'reader__background--wide': frame && wideFrames.has(frame) }"
-      :style="backgroundStyle" aria-hidden="true"></div>
+    <div v-if="!scene.objects || !background" class="reader__background" :class="{ 'reader__background--wide': frame && wideFrames.has(frame) }"
+      :style="backgroundStyle" aria-hidden="true">
+      <div class="reader__art" :class="{ 'reader__art--phone': frame === 'komsomolskaya-phone' || frame === 'komsomolskaya-phone-nine' }">
+        <slot v-if="background" />
+      </div>
+    </div>
     <h2 v-if="scene.title" class="reader__title">{{ scene.title }}</h2>
     <span v-if="scene.inscription" class="reader__inscription">{{ scene.inscription }}</span>
 
@@ -14,13 +18,21 @@
 
     <SceneInspection v-if="scene.objects && background" ref="inspection"
       :key="scene.objects[0].id" :objects="scene.objects" :task="scene.task"
-      :seen="seen" :art="background" :text="text" :speaker="scene.speaker"
-      @inspect="emit('inspect', $event)" @advance="emit('advance')" />
+      :seen="seen" :art="background" :speaker="scene.speaker"
+      @inspect="emit('inspect', $event)" @advance="emit('advance')">
+      <slot />
+      <template #line><GlossaryText :text="text" :scene-id="sceneId" @lookup="emit('lookup', $event)" /></template>
+    </SceneInspection>
 
     <div v-else class="reader__dialogue" :class="{ 'reader__dialogue--choice': scene.choices }">
-      <p v-if="scene.speaker" class="reader__speaker">{{ scene.speaker }}</p>
+      <p v-if="scene.speaker" class="reader__speaker">
+        <button v-if="speakerEntry" type="button" class="glossary-link" aria-haspopup="dialog"
+          @click="emit('lookup', speakerEntry)">{{ scene.speaker }}</button>
+        <template v-else>{{ scene.speaker }}</template>
+      </p>
       <div v-if="scene.text" :key="text" class="reader__line" :class="{ 'reader__line--cue': scene.cue }" tabindex="0"
-        aria-live="polite">{{ text }}
+        aria-live="polite">
+        <GlossaryText :text="text" :scene-id="sceneId" @lookup="emit('lookup', $event)" />
       </div>
 
       <div v-if="scene.choices" ref="choiceList" class="reader__choices" role="group" aria-label="Варианты действий">
@@ -44,13 +56,16 @@
 
 <script setup lang="ts">
 import { computed, shallowRef, useTemplateRef, watch } from 'vue'
+import GlossaryText from './GlossaryText.vue'
+import { glossary, type Entry } from '../content/glossary'
 import SceneInspection from './SceneInspection.vue'
-import { illustration, type Scene, type SceneId } from '../content/story'
+import { displayText, illustration, type Scene, type SceneId } from '../content/story'
 
-const { scene, seen, censorship } = defineProps<{ scene: Scene; seen: ReadonlySet<string>; censorship: boolean }>()
+const { scene, sceneId, seen, censorship } = defineProps<{ scene: Scene; sceneId: SceneId; seen: ReadonlySet<string>; censorship: boolean }>()
+const speakerEntry = computed(() => glossary.find(item => item.character === scene.speaker && seen.has(item.scene)))
 const frame = computed(() => scene.frame)
 const inspection = useTemplateRef('inspection')
-const emit = defineEmits<{ inspect: [id: string]; advance: []; choose: [next: SceneId]; pause: [] }>()
+const emit = defineEmits<{ lookup: [entry: Entry]; inspect: [id: string]; advance: []; choose: [next: SceneId]; pause: [] }>()
 const choiceList = useTemplateRef('choiceList')
 const selectedChoice = shallowRef(0)
 watch(() => scene, () => { selectedChoice.value = 0 })
@@ -89,12 +104,15 @@ const wideFrames = new Set([
   'canteen-roma-question', 'canteen-roma-memory',
   'canteen-spill', 'canteen-potatoes', 'birthday-arrival', 'birthday-cake', 'birthday-guests',
   'birthday-clink', 'birthday-corner', 'birthday-stepanych',
+  'home-window-snowflake', 'garages-pipe-day', 'garages-roma', 'garages-roma-calm', 'garages-pipe-leaving',
+  'vetrov-gate-tracks', 'vetrov-photo-wide', 'vetrov-photo-crops',
+  'komsomolskaya-yard-night', 'mikhailych-taiga-walk', 'komsomolskaya-upper-windows',
   'bus-cafe-window-table', 'ops-photos-window', 'ops-last-sunset', 'ops-dinner-before',
   'ops-fight-aftermath', 'ops-roma-blocks-door', 'ops-hall-tonya', 'komsomolskaya-entry',
 ])
 const background = computed(() => illustration(frame.value))
 const backgroundStyle = computed(() => background.value ? { backgroundImage: `url(${JSON.stringify(background.value)})` } : undefined)
-const text = computed(() => censorship ? scene.text.replace(/блядь/giu, '*****') : scene.text)
+const text = computed(() => displayText(scene.text, censorship))
 
 function focusChoice(direction: 1 | -1) {
   const buttons = Array.from(choiceList.value?.querySelectorAll('button') ?? [])

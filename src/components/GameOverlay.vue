@@ -5,6 +5,12 @@
     <div v-if="kind === 'pause'" class="overlay__actions">
       <button class="button button--row button--primary button--forward" autofocus
         @click="emit('close')"><span class="button__label">Продолжить</span></button>
+      <button class="button button--row" @click="emit('journal', 'glossary')">
+        <span class="button__label">Справочник</span>
+      </button>
+      <button class="button button--row" @click="emit('journal', 'tree')">
+        <span class="button__label">Дерево сюжета</span>
+      </button>
       <button class="button button--row" @click="emit('settings')">
         <span class="button__label">Настройки</span>
       </button>
@@ -31,7 +37,7 @@ import { onBeforeUnmount, onMounted, useTemplateRef, watch } from 'vue'
 import type { Settings } from '../content/story'
 
 const props = defineProps<{ kind: 'pause' | 'settings'; settings: Settings; inGame: boolean }>()
-const emit = defineEmits<{ close: []; menu: []; settings: []; toggle: [key: keyof Settings] }>()
+const emit = defineEmits<{ close: []; menu: []; settings: []; journal: [page: 'glossary' | 'tree']; toggle: [key: keyof Settings] }>()
 const dialog = useTemplateRef('dialog')
 const switches = [
   { key: 'sound', label: 'Звук' },

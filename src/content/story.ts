@@ -7,8 +7,7 @@ export type SceneObject = {
   id: string
   label: string
   text: string
-  x: number
-  y: number
+  outline: string
 }
 
 export type Scene = {
@@ -47,3 +46,7 @@ export function illustration(frame: string | undefined) {
 }
 
 export type Settings = { sound: boolean; effects: boolean; censorship: boolean }
+
+export function displayText(text: string, censorship: boolean) {
+  return censorship ? text.replace(/блядь/giu, '*****') : text
+}
