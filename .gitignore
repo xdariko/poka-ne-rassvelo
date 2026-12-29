@@ -67,3 +67,11 @@ Thumbs.db
 /docs/**/[uU][sS][eE][rR] [dD][aA][tT][aA]/
 /docs/**/[bB][rR][oO][wW][sS][eE][rR]-[pP][rR][oO][fF][iI][lL][eE]*/
 /docs/**/[eE][dD][gG][eE]-[pP][rR][oO][fF][iI][lL][eE]*/
+
+# Test screenshots and local browser profiles. Keep archived art and source PNGs.
+/docs/*-review/
+/docs/edge-*-check/
+/docs/ui-check.jpg
+/docs/**/browser/
+/docs/agent-skills/
+/docs/illustrations/dec27/
