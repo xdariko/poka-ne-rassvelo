@@ -14,7 +14,9 @@ const canteen = 'M103 121L107 108V127H103Z M113 101H119V122H113Z M116 90L118 80L
 const curtains = 'M31 110L38 98V117H31Z M48 78L57 61V116H48Z M66 68L70 70V116H66Z'
 const office = 'M45 10L69 21V61L34 52Z M32 68L36 69V131H18Z M46 70L70 77V145L46 147Z M115 45L128 52V79L115 74Z M116 87L126 90V129H116Z'
 const officeClose = 'M29 5L49 16V72L21 65Z M28 81L49 87V151L28 154Z M17 79L19 80V153H7Z'
-const windshield = 'M13 180L20 34Q22 14 55 15H215L260 16V20H229Q218 20 217 44Q216 55 228 55L322 56L321 33Q320 21 281 20L282 17L443 29Q472 30 466 52L438 182H294L250 189L176 182L85 186L12 191Z'
+// Parked beside the garage, looking past the mirror and the passenger-side pillar.
+const stakeoutGlass = 'M110 66L122 64L150 65L152 66H161L162 64L201 65Q209 65 208 51L206 36Q204 31 196 30L165 28V18Q288 28 399 55Q438 59 424 86L381 185Q379 194 365 195L354 194L310 186L258 196L249 201L213 202L212 198L151 195L110 202Z M424 190L467 85Q473 70 480 67V199L430 196Z'
+const roadGlass = 'M13 180L20 34Q22 14 55 15H215L260 16V20H229Q218 20 217 44Q216 55 228 55L322 56L321 33Q320 21 281 20L282 17L443 29Q472 30 466 52L438 182H294L250 189L176 182L85 186L12 191Z'
 const driverGlass = 'M245 28Q305 29 335 43L441 145L385 190H292L254 169L238 139Z M45 31L93 27L90 77L48 72Z'
 const passengerGlass = 'M14 163L88 57Q105 33 154 33H231Q219 74 253 104L245 138L212 160L206 202L8 208Z M0 0H25Q66 13 43 40L0 91Z'
 const passengerCup = 'M14 163L88 57Q105 33 154 33H231Q219 74 253 104L245 132L209 149L186 199L8 208Z M0 0H25Q66 13 43 40L0 91Z'
@@ -98,10 +100,10 @@ export const windowPanes: Partial<Record<string, string>> = {
   'lida-meeting': cafeLida,
   'previous-office-evening': office,
   'ops-office-evening': 'M122 116H161L145 139H122Z',
-  'stakeout-windshield': windshield,
-  'stakeout-cars': windshield,
-  'stakeout-car-second': windshield,
-  'stakeout-departure': windshield,
+  'stakeout-windshield': stakeoutGlass,
+  'stakeout-cars': stakeoutGlass,
+  'stakeout-car-second': stakeoutGlass,
+  'stakeout-departure': roadGlass,
   'stakeout-gleb': driverGlass,
   'stakeout-gleb-smile': driverGlass,
   'stakeout-gleb-ride': driverGlass,
@@ -111,9 +113,9 @@ export const windowPanes: Partial<Record<string, string>> = {
   'stakeout-roma-look': passengerGlass,
   'stakeout-roma-cup': passengerCup,
   'stakeout-roma-sip': passengerCup,
-  'stakeout-wipe': 'M228 106Q255 35 314 74L323 86Q278 96 283 143L292 164Q234 171 228 106Z',
+  'stakeout-wipe': 'M51 137L113 101L145 113L181 115L205 145L229 163L95 199Q99 158 51 157Z M211 80L272 62L341 84V114L272 99Z',
   'stakeout-ice': 'M0 0H480V122Q391 149 301 129L0 125Z',
-  'stakeout-jacket': 'M0 0H480V270H274L264 211L242 148L230 118L190 95L170 64H128L114 107L97 165L101 203H127V241L0 202Z',
+  'stakeout-jacket': stakeoutGlass,
   'ops-hall-empty': hall,
   'ops-last-sunset': 'M21 0H50V171L21 178Z M65 0H86V112L71 164L65 170Z',
   'ops-tonya': hall,

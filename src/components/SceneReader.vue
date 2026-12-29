@@ -106,7 +106,7 @@ const wideFrames = new Set([
   'birthday-clink', 'birthday-corner', 'birthday-stepanych',
   'home-window-snowflake', 'garages-pipe-day', 'garages-roma', 'garages-roma-calm', 'garages-pipe-leaving',
   'vetrov-gate-tracks', 'vetrov-photo-wide', 'vetrov-photo-crops',
-  'stakeout-windshield', 'stakeout-cars', 'stakeout-car-second', 'stakeout-departure',
+  'stakeout-windshield', 'stakeout-wipe', 'stakeout-cars', 'stakeout-car-second', 'stakeout-departure',
   'stakeout-tea', 'stakeout-mug-transfer', 'stakeout-notebook', 'stakeout-notebook-late',
   'stakeout-flask', 'stakeout-vent', 'stakeout-vent-return', 'roma-heater', 'stakeout-radio',
   'komsomolskaya-yard-night', 'mikhailych-taiga-walk', 'komsomolskaya-upper-windows',
