@@ -5,6 +5,7 @@
 
 <script setup lang="ts">
 import { computed, onUnmounted, shallowRef, useTemplateRef, watchPostEffect } from 'vue'
+import { prepareSteam } from '../content/steam'
 import { outdoorSnow } from '../content/outdoorSnow'
 import { windowPanes } from '../content/windowPanes'
 
@@ -81,6 +82,7 @@ watchPostEffect(onCleanup => {
   if (!ctx || !path.value || paused) return
 
   const mask = new Path2D(path.value)
+  const steam = prepareSteam(frame)
   const outside = outdoor.value
   const coverage = prepareMask(mask)
   if (!coverage) return
@@ -103,6 +105,7 @@ watchPostEffect(onCleanup => {
     const gust = Math.abs(wind)
     ctx.clearRect(0, 0, 480, 270)
     ctx.save()
+    steam?.(ctx, elapsed)
     ctx.clip(mask)
     for (const flake of snow) {
       const sway = Math.sin(elapsed * 1.6 + flake.phase)

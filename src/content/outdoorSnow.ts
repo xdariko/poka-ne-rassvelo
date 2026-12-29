@@ -6,7 +6,6 @@ const fingers = 'L225 142V157Q193 167 201 192Q193 204 201 220Q198 224 198 234H0Z
 const cuppedHands = 'M0 0H480V270Q454 243 430 243Q398 207 376 210C347 199 354 162 319 135Q308 118 296 105Q327 89 310 66L298 62Q292 43 243 46Q241 24 217 36L190 41Q166 61 149 72C115 105 130 129 101 154Q80 154 46 187Q23 189 0 220Z M164 228L193 201L196 248L205 270H162Z'
 const phone = 'M0 0H480V270H247Q267 259 305 248L350 123Q356 97 336 91Q364 19 307 16Q250 0 232 74Q149 95 101 188Q53 198 0 247Z'
 const roma = 'M0 0H206Q144 47 192 109Q130 123 126 165Q53 181 35 270H0Z M297 0H480V270H356Q352 225 338 212Q343 190 288 151C345 112 378 45 297 0Z'
-const camera = 'M0 0H480V270H111L103 237Q137 202 127 182Q156 111 131 101L125 65Q90 31 51 84Q20 88 0 132Z'
 // Both men are under the canopy. Keep the open stairwell clear as well.
 const entrance = 'M0 0H480V270H342L348 202L345 134Q386 97 327 58Q289 21 274 30H160L144 97L129 191L130 270H0Z M174 270L181 225H298L285 252L312 270Z'
 
@@ -30,12 +29,10 @@ export const outdoorSnow: Partial<Record<string, OutdoorSnow>> = {
   'garages-pipe-day': garages,
   'vetrov-gate-day': garages,
   'garages-roma': { ...garages, mask: roma },
-  'garages-roma-calm': { ...garages, mask: 'M0 0H82Q28 43 65 104L0 127Z M237 0H480V270H311Q300 203 255 170L193 145Q261 55 237 0Z' },
+  'garages-roma-calm': { ...garages, wind: .7, mask: 'M0 0H82Q28 43 65 104L0 127Z M237 0H480V270H311Q300 203 255 170L193 145Q261 55 237 0Z' },
   'vetrov-two-tracks': tracks,
   'vetrov-gate-tracks': tracks,
-  'vetrov-photo-wide': { ...tracks, mask: camera },
-  'vetrov-photo-crops': { ...tracks, count: 50 },
-  'garages-pipe-leaving': garages,
+  'garages-pipe-leaving': { ...garages, wind: .7 },
 
   'komsomolskaya-yard-night': yard,
   'mikhailych-taiga-walk': yard,
