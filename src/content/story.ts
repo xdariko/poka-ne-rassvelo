@@ -17,7 +17,7 @@ export type Scene = {
   frame?: string
   objects?: SceneObject[]
   task?: string
-  recall?: { after: string; text: string }
+  recall?: { after: string; text: string; frame?: string }
   title?: string
   inscription?: string
   cue?: boolean

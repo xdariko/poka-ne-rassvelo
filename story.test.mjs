@@ -17,6 +17,7 @@ test('each step is manual and each illustration exists', () => {
     assert(!('duration' in scene || 'frameSequence' in scene), id)
     assert(scene.text.trim() || scene.title, id)
     if (scene.frame) assert(frames.has(scene.frame), id)
+    if (scene.recall?.frame) assert(frames.has(scene.recall.frame), id)
     if (scene.next) assert(!scene.choices, id)
     if (scene.choices) assert(scene.choices.filter(choice => !choice.requires).length >= 2, id)
     if (scene.task) assert(scene.objects?.length && scene.next, id)

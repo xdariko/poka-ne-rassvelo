@@ -101,11 +101,18 @@ const checkpoint = shallowRef<SceneId | null>(null)
 const settings = shallowRef<Settings>({ sound: true, effects: true, censorship: true })
 // A playthrough remembers the passages reached and the objects deliberately examined.
 const seen = reactive(new Set<string>())
+function resolveScene(id: SceneId) {
+  const scene = scenes[id]
+  const recall = scene.recall
+  return recall && seen.has(recall.after)
+    ? { ...scene, text: recall.text, frame: recall.frame ?? scene.frame }
+    : scene
+}
+
 const current = computed(() => {
-  const scene = scenes[position.value]
-  const text = scene.recall && seen.has(scene.recall.after) ? scene.recall.text : scene.text
+  const scene = resolveScene(position.value)
   const choices = scene.choices?.filter(choice => !choice.requires || seen.has(choice.requires))
-  return { ...scene, text, choices }
+  return { ...scene, choices }
 })
 const reader = useTemplateRef('reader')
 const openingScene = shallowRef(false)
@@ -114,7 +121,7 @@ const menuArt = windowArt ? { '--opening-art': `url(${JSON.stringify(windowArt)}
 
 watch(current, scene => {
   const targets = scene.choices?.map(choice => choice.next) ?? (scene.next ? [scene.next] : [])
-  for (const frame of new Set(targets.map(id => scenes[id].frame))) {
+  for (const frame of new Set(targets.map(id => resolveScene(id).frame))) {
     if (frame === scene.frame) continue
     const url = illustration(frame)
     if (url) new Image().src = url
