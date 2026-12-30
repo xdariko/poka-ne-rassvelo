@@ -1,8 +1,8 @@
 <template>
   <section class="reader" :class="{ 'reader--inspect': scene.objects }" :data-tone="scene.tone" aria-label="Сцена">
-    <div v-if="!scene.objects || !background" class="reader__background" :class="{ 'reader__background--wide': frame && wideFrames.has(frame) }"
+    <div v-if="!scene.objects || wide" class="reader__background" :class="{ 'reader__background--wide': wide }"
       :style="backgroundStyle" aria-hidden="true">
-      <div class="reader__art" :class="{ 'reader__art--phone': frame === 'komsomolskaya-phone' || frame === 'komsomolskaya-phone-nine' }">
+      <div v-if="!scene.objects" class="reader__art" :class="{ 'reader__art--phone': frame && phoneFrames.has(frame) }">
         <slot v-if="background" />
       </div>
     </div>
@@ -70,7 +70,9 @@ const choiceList = useTemplateRef('choiceList')
 const selectedChoice = shallowRef(0)
 watch(() => scene, () => { selectedChoice.value = 0 })
 
-// Keep characters on opposite sides of the shot visible on narrow screens.
+const phoneFrames = new Set(['komsomolskaya-phone', 'komsomolskaya-phone-nine', 'komsomolskaya-message'])
+
+// Keep separated characters and inspection targets in view on narrow screens.
 const wideFrames = new Set([
   'prologue-bedroom', 'prologue-crutch', 'prologue-kitchen',
   'prologue-kitchen-wall', 'prologue-landing', 'window-fifth',
@@ -109,12 +111,18 @@ const wideFrames = new Set([
   'stakeout-windshield', 'stakeout-wipe', 'stakeout-cars', 'stakeout-car-second', 'stakeout-departure',
   'stakeout-tea', 'stakeout-mug-transfer', 'stakeout-notebook', 'stakeout-notebook-late',
   'stakeout-flask', 'stakeout-vent', 'stakeout-vent-return', 'roma-heater', 'stakeout-radio',
-  'komsomolskaya-yard-night', 'mikhailych-taiga-walk', 'komsomolskaya-upper-windows',
   'bus-station-exterior', 'cafe-empty', 'bus-cafe-spill', 'bus-cafe-table-edge', 'bus-cafe-window-table',
   'bus-cafe-customer', 'bus-cafe-wrap', 'lida-glance', 'bus-cafe-lean', 'bus-cafe-exit',
-  'investigation-evening', 'investigation-briefcase', 'ops-photos-window', 'ops-last-sunset', 'ops-dinner-before',
-  'ops-fight-aftermath', 'ops-roma-blocks-door', 'ops-hall-tonya', 'komsomolskaya-entry',
+  'investigation-evening', 'investigation-briefcase', 'ops-photos-window',
+  'ops-hall-empty', 'ops-last-sunset', 'ops-container', 'ops-container-handoff', 'ops-last-sunset-empty',
+  'previous-office-evening', 'ops-dinner-before', 'ops-fork-under-desk', 'ops-fight', 'ops-fight-aftermath',
+  'ops-roma-blocks-door', 'previous-office-evening-after-roma', 'ops-hall-tonya', 'ops-hall-late',
+  'komsomolskaya-yard-night', 'mikhailych-taiga-walk', 'komsomolskaya-upper-windows',
+  'mikhailych-taiga-return', 'komsomolskaya-entry', 'komsomolskaya-stair-base',
+  'komsomolskaya-stair-dark', 'komsomolskaya-rail-hand', 'komsomolskaya-rail-blur',
 ])
+const wideInspections = new Set(['ops-open-dinner', 'komsomolskaya-yard-night', 'komsomolskaya-mailboxes'])
+const wide = computed(() => frame.value && (scene.objects ? wideInspections : wideFrames).has(frame.value))
 const background = computed(() => illustration(frame.value))
 const backgroundStyle = computed(() => background.value ? { backgroundImage: `url(${JSON.stringify(background.value)})` } : undefined)
 const text = computed(() => displayText(scene.text, censorship))

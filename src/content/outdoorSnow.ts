@@ -4,10 +4,10 @@ const rail = 'M0 0H480V234H0Z'
 const lighter = 'M0 0H480V234H411Q392 212 369 215C342 197 349 161 316 145Q291 106 269 124Q263 131 248 132Q243 134 243 141'
 const fingers = 'L225 142V157Q193 167 201 192Q193 204 201 220Q198 224 198 234H0Z'
 const cuppedHands = 'M0 0H480V270Q454 243 430 243Q398 207 376 210C347 199 354 162 319 135Q308 118 296 105Q327 89 310 66L298 62Q292 43 243 46Q241 24 217 36L190 41Q166 61 149 72C115 105 130 129 101 154Q80 154 46 187Q23 189 0 220Z M164 228L193 201L196 248L205 270H162Z'
-const phone = 'M0 0H480V270H247Q267 259 305 248L350 123Q356 97 336 91Q364 19 307 16Q250 0 232 74Q149 95 101 188Q53 198 0 247Z'
+const phone = 'M0 0H480V270H223Q253 250 308 231L348 115Q350 99 329 94L337 55Q341 25 308 23L265 16Q243 13 233 42L221 75Q170 82 110 175Q64 174 0 244Z'
 const roma = 'M0 0H206Q144 47 192 109Q130 123 126 165Q53 181 35 270H0Z M297 0H480V270H356Q352 225 338 212Q343 190 288 151C345 112 378 45 297 0Z'
 // Both men are under the canopy. Keep the open stairwell clear as well.
-const entrance = 'M0 0H480V270H342L348 202L345 134Q386 97 327 58Q289 21 274 30H160L144 97L129 191L130 270H0Z M174 270L181 225H298L285 252L312 270Z'
+const entrance = 'M0 0H480V270H0Z M176 49V201H351V49Z'
 
 // Wind is horizontal travel per unit of fall. Negative values blow the flame to the left.
 type OutdoorSnow = { mask: string; wind: number; count: number }
@@ -38,7 +38,10 @@ export const outdoorSnow: Partial<Record<string, OutdoorSnow>> = {
   'komsomolskaya-yard-night': yard,
   'mikhailych-taiga-walk': yard,
   'komsomolskaya-phone': glance,
+  'komsomolskaya-message': glance,
+  'komsomolskaya-wait': { ...yard, mask: 'M0 0H170Q92 12 111 90Q51 76 39 176L0 251Z M209 0H480V270H248L221 179L235 107L240 56Z' },
   'komsomolskaya-upper-windows': yard,
   'komsomolskaya-phone-nine': glance,
+  'mikhailych-taiga-return': { ...yard, mask: 'M0 0H149L117 29L76 54L41 95L12 211L0 222Z M218 0H480V152L434 147L407 166L341 131L250 149L237 110L211 94Z' },
   'komsomolskaya-entry': { ...yard, mask: entrance },
 }

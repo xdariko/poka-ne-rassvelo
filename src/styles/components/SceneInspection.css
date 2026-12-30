@@ -69,3 +69,12 @@
     padding-bottom: max(.5rem, env(safe-area-inset-bottom));
   }
 }
+@media (max-aspect-ratio: 1/1) {
+  /* Keep the objects above the dialogue and allow panning to both edges. */
+  .reader__background--wide ~ .inspection {
+    inset: 38% 0 auto;
+    height: min(58%, 68vw);
+    transform: translateY(-50%);
+    mask-image: linear-gradient(transparent, black 8% 96%, transparent);
+  }
+}

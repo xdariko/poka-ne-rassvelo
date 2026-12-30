@@ -20,7 +20,8 @@ const roadGlass = 'M13 180L20 34Q22 14 55 15H215L260 16V20H229Q218 20 217 44Q216
 const driverGlass = 'M245 28Q305 29 335 43L441 145L385 190H292L254 169L238 139Z M45 31L93 27L90 77L48 72Z'
 const passengerGlass = 'M14 163L88 57Q105 33 154 33H231Q219 74 253 104L245 138L212 160L206 202L8 208Z M0 0H25Q66 13 43 40L0 91Z'
 const passengerCup = 'M14 163L88 57Q105 33 154 33H231Q219 74 253 104L245 132L209 149L186 199L8 208Z M0 0H25Q66 13 43 40L0 91Z'
-const hall = 'M21 0H50V171L21 178Z M65 0H86V167L65 170Z'
+const hall = 'M24 0H72V166L24 173Z M95 50L141 63V158L95 164Z'
+const eveningDesks = 'M169 90H199V116H169Z M210 90H240V116H210Z M251 90H281V113H251Z'
 
 const cafeTable = 'M0 0H54V60H0Z M109 0H229V59H109Z M272 0H438V33L406 60H272Z'
 const cafeGleb = 'M16 59L72 82V166L16 197Z M308 108H321V122L308 117Z M333 111H345V128H333Z'
@@ -98,7 +99,6 @@ export const windowPanes: Partial<Record<string, string>> = {
   'lida-glance': cafeLida,
   'lida-drink': cafeLida,
   'lida-meeting': cafeLida,
-  'previous-office-evening': office,
   'ops-office-evening': 'M122 116H161L145 139H122Z',
   'stakeout-windshield': stakeoutGlass,
   'stakeout-cars': stakeoutGlass,
@@ -117,22 +117,23 @@ export const windowPanes: Partial<Record<string, string>> = {
   'stakeout-ice': 'M0 0H480V122Q391 149 301 129L0 125Z',
   'stakeout-jacket': stakeoutGlass,
   'ops-hall-empty': hall,
-  'ops-last-sunset': 'M21 0H50V171L21 178Z M65 0H86V112L71 164L65 170Z',
-  'ops-tonya': hall,
-  'ops-container': 'M18 0H24V74H18Z M36 0H48V69H36Z',
-  'ops-last-sunset-empty': hall,
-  'ops-dinner-before': office,
-  'ops-colleague': officeClose,
-  'ops-fork-under-desk': 'M119 46L139 48V73L119 67Z M119 78L139 82V100H119Z',
-  'ops-fight-aftermath': 'M45 10L69 21V61L34 52Z M32 68L36 69V131H18Z M46 70L70 77V145L46 147Z M115 45L128 52V79L115 74Z',
-  'ops-roma-blocks-door': office,
-  'ops-roma-close': 'M32 0H49V70L21 62Z M28 77L49 84V153L28 156Z',
-  'previous-office-evening-after-roma': office,
-  'ops-hall-tonya': hall,
-  'ops-tonya-late': hall,
-  'ops-hall-late': hall,
-  'komsomolskaya-stair-base': 'M98 16L108 18V66L95 65L82 51V40Z M119 21L144 26V69L119 66Z',
-  'komsomolskaya-stair-dark': 'M202 53H226V100L202 98Z M237 53H266V99H237Z',
-  'komsomolskaya-rail-hand': 'M235 50H263V101H235Z M277 50H309V101H277Z',
-  'komsomolskaya-rail-blur': 'M187 53L209 48L220 97L197 101Z M221 46L249 40L259 90L231 96Z',
+  'ops-last-sunset': 'M24 0H72V166L24 173Z M95 50L129 61Q118 78 132 99L99 118L95 131Z',
+  'ops-tonya': 'M21 0H62V166L21 173Z M85 50L120 60V159L85 165Z',
+  'ops-gleb': 'M55 0H157Q139 31 163 88L186 145L86 198L55 219Z',
+  'ops-container-handoff': 'M50 0H98V85L63 88Z',
+  'ops-last-sunset-empty': 'M30 0H115V157L30 172Z M145 0H193L185 42L214 82L171 148L145 156Z',
+  'previous-office-evening': eveningDesks,
+  'ops-dinner-before': 'M169 90H199V116H169Z M210 90H240V116H210Z M251 90H275V113H251Z',
+  'ops-colleague': 'M385 121H464V181H385Z',
+  'ops-gleb-reaction': 'M51 62H113V130L62 152Z M134 62H212V104L134 127Z',
+  'ops-fight': 'M415 40H452V67L425 75L414 63Z',
+  'ops-fight-aftermath': 'M232 48H264V86H238L232 78Z M339 44H414L384 88L339 72Z',
+  'previous-office-evening-after-roma': eveningDesks,
+  'ops-hall-tonya': 'M24 0H48V168L24 172Z M64 0H85V163L64 167Z',
+  'ops-tonya-late': 'M24 34L59 42V166L24 172Z M84 48L120 59V158L84 164Z',
+  'ops-hall-late': 'M54 31L91 41V136H54Z M110 47L144 57V135H110Z',
+  'komsomolskaya-stair-base': 'M94 14L106 17V67L96 66L80 50V37Z M118 19L145 23V69L118 66Z',
+  'komsomolskaya-stair-dark': 'M242 54H270V101H242Z M280 54H309V101H280Z',
+  'komsomolskaya-rail-hand': 'M266 45H297V101H266Z M310 45H345V101H310Z',
+  'komsomolskaya-rail-blur': 'M225 47L248 39L268 89L246 96Z M260 34L286 23L308 70L278 81Z',
 }
